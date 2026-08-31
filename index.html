@@ -113,27 +113,42 @@
             border-color: #cbd5e1;
         }
 
-        .q-header {
+        .q-meta {
             display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
         }
 
         .q-number {
             background-color: var(--primary-light);
             color: var(--primary-dark);
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             padding: 0.2rem 0.6rem;
             border-radius: 8px;
             white-space: nowrap;
+        }
+
+        .chapter-tag {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
         }
 
         .q-title {
             font-size: 1.05rem;
             font-weight: 600;
             color: var(--text-main);
+            margin-bottom: 1rem;
             white-space: pre-line;
         }
 
@@ -188,13 +203,24 @@
 
         .explanation {
             margin-top: 1rem;
-            padding: 0.85rem 1.1rem;
+            padding: 0.95rem 1.15rem;
             background-color: #f8fafc;
             border-left: 4px solid var(--primary);
-            border-radius: 0 8px 8px 0;
+            border-radius: 0 10px 10px 0;
             font-size: 0.92rem;
             color: #334155;
             display: none;
+        }
+
+        .ref-badge {
+            display: inline-block;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
         }
 
         /* Floating Action Group */
@@ -271,7 +297,7 @@
 
     <header id="top">
         <h1>แบบทดสอบวัดผลการเรียนรู้ รังสีชีววิทยา (Radiobiology)</h1>
-        <p>ข้อสอบปรนัยทั้งหมด 47 ข้อ (ระบบเฉลยทันทีรายข้อ)</p>
+        <p>ข้อสอบปรนัยทั้งหมด 47 ข้อ (พร้อมระบุบทเรียนและเลขหน้าสไลด์กำกับทุกข้อ)</p>
     </header>
 
     <div class="container">
@@ -313,7 +339,9 @@
                     "Cell → Tissue → Organism → Organ system → Organ"
                 ],
                 ans: 3,
-                exp: "การเรียงลำดับโครงสร้างสิ่งมีชีวิตเริ่มจาก Cell → Tissue (เนื้อเยื่อ) → Organ (อวัยวะ) → Organ system (ระบบอวัยวะ) → Organism (สิ่งมีชีวิต)"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 4)",
+                exp: "การเรียงลำดับโครงสร้างสิ่งมีชีวิตเริ่มจาก Cell (เซลล์) → Tissue (เนื้อเยื่อ) → Organ (อวัยวะ) → Organ system (ระบบอวัยวะ) → Organism (สิ่งมีชีวิต)"
             },
             {
                 q: "2. ข้อใดคือกระบวนการที่ RNA ทำหน้าที่สังเคราะห์โปรตีน และเกิดขึ้นในโครงสร้างใด",
@@ -325,7 +353,9 @@
                     "Acetyl CoA / Mitochondria"
                 ],
                 ans: 3,
-                exp: "Translation (การแปลรหัส) คือกระบวนการที่ mRNA ถูกนำมาใช้สังเคราะห์โปรตีน ซึ่งเกิดขึ้นที่ Ribosome"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 7)",
+                exp: "Translation (การแปลรหัส) คือกระบวนการที่ Ribosome สังเคราะห์ Polypeptide chain โดยใช้รหัสจาก mRNA"
             },
             {
                 q: "3. โครงสร้างใดของเซลล์ทำหน้าที่เกี่ยวกับ Transportation และ Modification สำหรับโปรตีนและไขมัน",
@@ -337,10 +367,12 @@
                     "Endoplasmic Reticulum"
                 ],
                 ans: 3,
-                exp: "Golgi complex (Golgi apparatus) ทำหน้าที่ดัดแปลง (Modification), บรรจุ และขนส่ง (Transportation) โปรตีนและลิพิดไปยังเป้าหมาย"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 9)",
+                exp: "Golgi complex (Golgi apparatus) ทำหน้าที่ Post-translational modification และบรรจุโปรตีน/ไขมันใส่ Vesicle เพื่อส่งต่อไปยังเป้าหมาย"
             },
             {
-                q: "4. โครงสร้างใดของเซลล์สัมพันธ์กับกระบวนการ Apoptosis (Programmed cell death)",
+                q: "4. โครงสร้างใดของเซลล์สัมพันธ์กับกระบวนการ Apoptosis",
                 options: [
                     "SER",
                     "Nucleus",
@@ -349,10 +381,12 @@
                     "Golgi complex"
                 ],
                 ans: 2,
-                exp: "Mitochondria ควบคุม Intrinsic pathway ของการเกิด Apoptosis ผ่านการปล่อยโปรตีน Cytochrome C และ SMACs เข้าสู่ไซโทพลาซึม"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 25)",
+                exp: "Mitochondria ควบคุม Intrinsic apoptotic pathway เมื่อถูกกระตุ้น โปรตีน BAX/BAK จะเจาะเยื่อหุ้มไมโทคอนเดรีย ปล่อย Cytochrome C ออกมาสร้าง Apoptosome เพื่อกระตุ้น Caspase cascade"
             },
             {
-                q: "5. ข้อใดต่อไปนี้ถูกใช้เพื่อการติดต่อสื่อสารระหว่างเซลล์ (Cell-cell communication)",
+                q: "5. ข้อใดต่อไปนี้ถูกใช้เพื่อการติดต่อสื่อสารระหว่างเซลล์",
                 options: [
                     "Cell tubules",
                     "Cell adhesions",
@@ -361,7 +395,9 @@
                     "Cell productions"
                 ],
                 ans: 3,
-                exp: "Cell junctions เป็นโครงสร้างรอยต่อที่เชื่อมระหว่างเซลล์ ช่วยยึดเกาะและส่งผ่านสัญญาณ/สารสื่อสารระหว่างกัน"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 16, 20)",
+                exp: "Cell junctions เช่น Gap junctions ทำหน้าที่เชื่อมต่อและส่งสัญญาณสารเคมี/ไอออนระหว่างเซลล์โดยตรง"
             },
             {
                 q: "6. Cytoskeleton ชนิดใดมีการเคลื่อนที่เมื่อกล้ามเนื้อเกิดการหดตัว (Muscle contraction)",
@@ -373,7 +409,9 @@
                     "Tubulin"
                 ],
                 ans: 0,
-                exp: "Actin microfilament (ทำงานร่วมกับ Myosin) จะเกิดการเลื่อนผ่านกัน (Sliding filament mechanism) ทำให้เกิดการหดตัวของกล้ามเนื้อ"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 12)",
+                exp: "Microfilaments (Actin filaments) ทำงานร่วมกับ Myosin ในการหดตัวของกล้ามเนื้อ (Muscle contraction)"
             },
             {
                 q: "7. ข้อใดเป็น Adhesive protein ของ Extracellular matrix (ECM)",
@@ -385,7 +423,9 @@
                     "Glycosaminoglycans"
                 ],
                 ans: 3,
-                exp: "Integrins คือ transmembrane receptor/adhesive protein สำคัญที่ช่วยยึดเกาะระหว่าง ECM กับ Cytoskeleton ภายในเซลล์"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 15)",
+                exp: "Adhesive proteins ใน ECM ได้แก่ Integrins, Cadherins, Fibronectin และ Laminin"
             },
             {
                 q: "8. Blood-brain barrier (BBB) ทำหน้าที่เป็นเยื่อเลือกผ่าน มีรอยต่อระหว่างเซลล์ (Cell-cell junction) เป็นแบบใด และพบโปรตีนใดที่ยึด Plasma membrane เข้าด้วยกัน",
@@ -397,7 +437,9 @@
                     "Adherens junction / Protein plaques"
                 ],
                 ans: 1,
-                exp: "BBB อาศัย Tight junction (Occluding junctions) โดยมีโปรตีนหลักคือ Occludins และ Claudins ทำหน้าที่ป้องกันสารแปลกปลอมรั่วซึมเข้าสู่สมอง"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 17)",
+                exp: "BBB อาศัย Tight junction เพื่อป้องกันการรั่วซึม โดยโปรตีนสำคัญที่เป็นโครงสร้างคือ Occludins และ Claudins"
             },
             {
                 q: "9. Na+/K+ pump อาศัยตัวกลางใดบน Plasma membrane ในการผ่านเข้า-ออกเซลล์",
@@ -409,7 +451,9 @@
                     "Serine/Tyrosine kinase"
                 ],
                 ans: 1,
-                exp: "Na+/K+ pump เป็น Transmembrane protein ที่ทำหน้าที่เป็น Ion channel / Active transport pump ลำเลียงไอออนเข้าออกจากเซลล์"
+                chapter: "บทที่ 1: Basic Cell Biology",
+                ref: "1 Basic Cell Biology (หน้า 24)",
+                exp: "Na+/K+ pump เป็น Transmembrane protein ในกลุ่ม Ion channel / Transporter ที่ควบคุมการเข้าออกของไอออนผ่านเยื่อหุ้มเซลล์"
             },
             {
                 q: "10. ข้อใดไม่ใช่ผลกระทบของสารอนุมูลอิสระ (Free radical) ที่เกิดขึ้นกับเซลล์สิ่งมีชีวิต",
@@ -421,7 +465,9 @@
                     "Oxidative stress"
                 ],
                 ans: 1,
-                exp: "Phagocytosis (การกลืนกินสิ่งแปลกปลอม) เป็นกระบวนการทางสรีรวิทยาของเซลล์เม็ดเลือดขาว ไม่ใช่ผลเสียโดยตรงที่เกิดจากการทำลายของ Free radical"
+                chapter: "บทที่ 1: Basic Cell Biology & บทที่ 2: DNA Damage",
+                ref: "1 Basic Cell Biology (หน้า 26) & 2 DNA Damage (หน้า 23)",
+                exp: "Phagocytosis (การกลืนกินสิ่งแปลกปลอม) เป็นกลไกปกติของเซลล์ภูมิคุ้มกัน ไม่ใช่ความเสียหายที่เกิดจาก Free radicals"
             },
             {
                 q: "11. ข้อใดเป็นแหล่งกำเนิดรังสีชนิด Ionizing radiation ทั้งหมด",
@@ -433,7 +479,9 @@
                     "X-ray machine, Cobalt-60, Infrared"
                 ],
                 ans: 2,
-                exp: "X-ray machine (สร้าง X-ray), Cobalt-60 (ปล่อย Gamma ray) และ U-238 (กัมมันตรังสี) ล้วนเป็นรังสีชนิดแตกตัวเป็นไอออน (Ionizing radiation)"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 5, 7)",
+                exp: "X-ray machine, Cobalt-60 และ U-238 เป็นแหล่งกำเนิดรังสีแตกตัว (Ionizing radiation) ส่วน Microwave, Radio, Infrared เป็น Non-ionizing"
             },
             {
                 q: "12. โฟตอนของแสงสีม่วงมีความยาวคลื่น 400 นาโนเมตร โฟตอนของแสงสีแดงมีความยาวคลื่น 700 นาโนเมตร โฟตอนทั้งสองมีพลังงานต่างกันกี่เท่า",
@@ -445,10 +493,12 @@
                     "14.00 เท่า"
                 ],
                 ans: 0,
-                exp: "จากสูตร E = hc / λ ดังนั้น อัตราส่วนพลังงาน E(ม่วง)/E(แดง) = λ(แดง)/λ(ม่วง) = 700 nm / 400 nm = 1.75 เท่า"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 9-10)",
+                exp: "จากสูตร E = hc/λ ดังนั้น พลังงานแปรผกผันกับความยาวคลื่น E_ม่วง / E_แดง = λ_แดง / λ_ม่วง = 700 nm / 400 nm = 1.75 เท่า"
             },
             {
-                q: "13. การสลายสารกัมมันตรังสีของธาตุกัมมันตรังสีใดให้อนุภาค/รังสีแกมมา (Gamma ray) ที่นิยมใช้ในการแพทย์/อุตสาหกรรม",
+                q: "13. การสลายสารกัมมันตรังสีของธาตุกัมมันตรังสีใดให้อนุภาค/รังสีแกมมา",
                 options: [
                     "บิสมัธ",
                     "เรดอน",
@@ -457,7 +507,9 @@
                     "ยูเรเนียม"
                 ],
                 ans: 3,
-                exp: "Cobalt-60 (โคบอลต์-60) มีการสลายตัวโดยปล่อยรังสีแกมมา (Gamma rays) พลังงานสูง นิยมใช้มากในเครื่องรังสีรักษาทางรังสีวิทยา"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 7)",
+                exp: "โคบอลต์-60 (Cobalt-60) สลายตัวให้รังสีแกมมาพลังงานสูง นิยมใช้มากในเครื่องรังสีรักษา (Teletherapy)"
             },
             {
                 q: "14. ข้อใดเป็น Light charged particle",
@@ -469,7 +521,9 @@
                     "Neutrino"
                 ],
                 ans: 0,
-                exp: "Beta particle (หรืออิเล็กตรอน/โพซิตรอน) จัดเป็น Light charged particle ในขณะที่ Alpha และ Proton เป็น Heavy charged particles"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 12)",
+                exp: "Beta particles (อิเล็กตรอนที่หลุดออกจากนิวเคลียส) จัดเป็น Light charged particles ส่วน Alpha และ Proton เป็น Heavy charged particles"
             },
             {
                 q: "15. ข้อใดนิยมใช้เป็นฉากกำบังอนุภาคที่เกิดจากปฏิกิริยา Nuclear fission (อนุภาคนิวตรอน)",
@@ -481,7 +535,9 @@
                     "Aluminium"
                 ],
                 ans: 3,
-                exp: "นิวตรอนที่เกิดจาก Fission นิยมกำบังด้วยวัสดุที่มีไฮโดรเจนสูงและหนาแน่น เช่น คอนกรีตหนา (Concrete) หรือพาราฟิน/น้ำ ร่วมกับเกราะหนา"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 12-13)",
+                exp: "อนุภาคนิวตรอนถูกชะลอความเร็วและดูดกลืนได้ดีด้วยสารประกอบที่มีไฮโดรเจนสูงและมวลหนาแน่น เช่น คอนกรีตผสมพิเศษ (Concrete) หรือน้ำ/พาราฟิน"
             },
             {
                 q: "16. ข้อใดไม่ใช่ Secondary radiation",
@@ -493,10 +549,12 @@
                     "Small-angle scatter"
                 ],
                 ans: 2,
-                exp: "Useful beam (ลำรังสีปฐมภูมิที่มีประโยชน์) คือ Primary radiation ไม่ใช่ Secondary radiation"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 14-16)",
+                exp: "Useful beam (ลำรังสีปฐมภูมิ) คือ Primary radiation ส่วน Scatter (Backscatter, Side scatter, Small-angle scatter) และ Leakage คือ Secondary radiation (Stray radiation)"
             },
             {
-                q: "17. ผู้ปฏิบัติงานทางรังสีได้รับปริมาณรังสีดูดกลืนที่ผิวหนังจากโปรตอน 50 mGy ปริมาณรังสีสมมูล (Equivalent dose: H) มีค่าเท่ากับเท่าไร (WR ของ Proton = 2)",
+                q: "17. ผู้ปฏิบัติงานทางรังสีรักษาได้รับปริมาณรังสีที่ผิวหนังจากโปรตอน 50 mGy เป็นระยะเวลา 1 ปี ปริมาณรังสีสมมูล (Equivalent dose) ที่ผู้ปฏิบัติงานได้รับมีค่าเท่ากับเท่าไร",
                 options: [
                     "0.5 mSv",
                     "1 mSv",
@@ -505,10 +563,12 @@
                     "500 mSv"
                 ],
                 ans: 3,
-                exp: "Equivalent dose H = D × WR = 50 mGy × 2 = 100 mSv (อิงตามตาราง ICRP WR ของ Proton = 2)"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 19, 21)",
+                exp: "สูตร H = D × WR โดยรังสี Proton beam มี WR = 2 → H = 50 mGy × 2 = 100 mSv"
             },
             {
-                q: "18. ผู้ปฏิบัติงานด้านเวชศาสตร์นิวเคลียร์ได้รับปริมาณรังสีดูดกลืนจากรังสีแกมมาที่บริเวณอวัยวะสืบพันธุ์ 15 mGy ปริมาณรังสียังผล (Effective dose: E) มีค่าเท่ากับเท่าไร (WR แกมมา=1, WT อวัยวะสืบพันธุ์=0.08)",
+                q: "18. ผู้ปฏิบัติงานด้านเวชศาสตร์นิวเคลียร์ได้รับปริมาณรังสีดูดกลืนจากรังสีแกมมาที่บริเวณอวัยวะสืบพันธุ์ 15 mGy ปริมาณรังสียังผล (Effective dose) มีค่าเท่ากับเท่าไร",
                 options: [
                     "0.15 mSv",
                     "1.2 mSv",
@@ -517,10 +577,12 @@
                     "24 mSv"
                 ],
                 ans: 1,
-                exp: "Effective dose E = D × WR × WT = 15 mGy × 1 × 0.08 = 1.2 mSv"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 23, 25)",
+                exp: "สูตร E = D × WR × WT โดยแกมมา WR = 1 และ Gonad WT = 0.08 → E = 15 mGy × 1 × 0.08 = 1.2 mSv"
             },
             {
-                q: "19. Annihilation เกิดขึ้นหลังจากการเกิดอันตรกิริยาใด",
+                q: "19. Annihilation เกิดขึ้นหลังจากการเกิดกระบวนการใด",
                 options: [
                     "Pair production",
                     "Photodisintegration",
@@ -529,7 +591,9 @@
                     "Photoelectric effect"
                 ],
                 ans: 0,
-                exp: "Pair production ก่อให้เกิด Positron (e+) ซึ่งเมื่อสูญเสียพลังงานจลน์จะไปรวมตัวกับ Electron (e-) เกิด Annihilation ให้ 511 keV โฟตอน 2 อนุภาคในทิศตรงข้าม"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 27)",
+                exp: "Pair production ผลิต Positron (e+) ซึ่งจะเข้าไปทำปฏิกิริยากับ Electron (e-) ของตัวกลาง เกิดการประลัย (Annihilation) ให้โฟตอนแกมมา 511 keV สองตัว"
             },
             {
                 q: "20. ข้อใดเป็นผลของรังสีที่เกิดขึ้นกับร่างกายแบบ Stochastic effect",
@@ -541,10 +605,12 @@
                     "Skin erythema"
                 ],
                 ans: 2,
-                exp: "Leukemia และ มะเร็ง จัดเป็น Stochastic effects (ไม่มี Threshold dose, โอกาสเกิดแปรผันตามขนาดรังสี) ส่วนอาการอาเจียน ผมร่วง ผิวแดง เป็น Deterministic effect"
+                chapter: "บทที่ 1.2: Basic Radiation Physics & บทที่ 7: Carcinogenesis",
+                ref: "1.2 Basic Radiation Physics (หน้า 30) & 7 Carcinogenesis (หน้า 2)",
+                exp: "Leukemia และมะเร็ง จัดเป็น Stochastic effect (ไม่มี Threshold dose, โอกาสเกิดแปรผันตามโดส) ส่วน อาเจียน แผลในกระเพาะ ผมร่วง ผิวแดง เป็น Deterministic effects"
             },
             {
-                q: "21. รังสีชนิดใดไม่ก่อให้เกิดอันตรายต่อร่างกายเมื่อแหล่งกำเนิดรังสีอยู่ภายนอกร่างกาย (External source)",
+                q: "21. รังสีชนิดใดไม่ก่อให้เกิดอันตรายต่อร่างกายเมื่อแหล่งกำเนิดรังสีอยู่ภายนอกร่างกาย",
                 options: [
                     "รังสีบีต้า",
                     "รังสีเอ็กซ์",
@@ -553,19 +619,23 @@
                     "รังสีนิวตรอน"
                 ],
                 ans: 3,
-                exp: "รังสีแอลฟา (Alpha) มีอำนาจทะลุทะลวงต่ำมาก ถูกกั้นได้ด้วยชั้นหนังกำพร้าด้านนอก (Dead skin layer) จึงไม่ทำอันตรายต่อเซลล์ที่มีชีวิตเมื่ออยู่ภายนอกร่างกาย"
+                chapter: "บทที่ 6: Acute and Late Reactions of Radiation",
+                ref: "6 Acute and Late Reactions (หน้า 4)",
+                exp: "รังสีแอลฟา (Alpha) มีอำนาจทะลุทะลวงต่ำ ถูกกั้นได้ด้วยชั้นขี้ไคลของผิวหนัง (Dead skin cell layer) จึงไม่ทำอันตรายต่อเซลล์มีชีวิตเมื่อฉายจากภายนอก"
             },
             {
                 q: "22. ข้อใดกล่าวถูกต้องที่สุด เกี่ยวกับ Stochastic Effects",
                 options: [
                     "การเกิด Hair loss, Cataract",
-                    "ผลที่เกิดขึ้นต้องมี Threshold dose เสมอ",
+                    "ผลที่เกิดขึ้นต้องมี Threshold dose",
                     "มีอีกชื่อเรียกว่า Deterministic Effects",
                     "การเกิด Leukemia, Malignant tumors",
                     "ความรุนแรงของ Effects ขึ้นอยู่กับปริมาณรังสีที่ได้รับ"
                 ],
                 ans: 3,
-                exp: "Stochastic effect ตัวอย่างสำคัญคือการเกิดโรคมะเร็ง (Leukemia, Malignant solid tumors) โดยความน่าจะเป็นจะเพิ่มขึ้นตามโดส แต่ความรุนแรงไม่ขึ้นกับโดส"
+                chapter: "บทที่ 1.2: Basic Radiation Physics",
+                ref: "1.2 Basic Radiation Physics (หน้า 30)",
+                exp: "Stochastic effect มีลักษณะคือ ไม่มี Threshold dose, ความน่าจะเป็นเพิ่มตามขนาดรังสี แต่ความรุนแรงไม่ขึ้นกับขนาดรังสี ตัวอย่างสำคัญคือ มะเร็ง (Leukemia, Malignant tumors)"
             },
             {
                 q: "23. ข้อใดกล่าวได้ถูกต้องเกี่ยวกับ Effects ของ Ionizing radiation",
@@ -577,7 +647,9 @@
                     "Leukemia เกิดขึ้นใน Late effects"
                 ],
                 ans: 4,
-                exp: "Leukemia (มะเร็งเม็ดเลือดขาว) จัดเป็นผลระยะยาว (Late stochastic effects) ของการได้รับรังสี"
+                chapter: "บทที่ 7: Carcinogenesis",
+                ref: "7 Carcinogenesis (หน้า 2, 15)",
+                exp: "Leukemia เป็นผลระยะยาว (Late effect) ที่จัดเป็น Stochastic effect ในขณะที่ Nausea, Hair loss เป็น Early effects"
             },
             {
                 q: "24. ข้อใดไม่ใช่ผลของ Deterministic Effects",
@@ -589,10 +661,12 @@
                     "Genetic mutation"
                 ],
                 ans: 4,
-                exp: "Genetic mutation (การกลายพันธุ์ทางพันธุกรรม) จัดเป็นผลแบบ Stochastic (Hereditary) effect ส่วนที่เหลือเป็น Deterministic effects ที่มี threshold dose"
+                chapter: "บทที่ 7: Carcinogenesis",
+                ref: "7 Carcinogenesis (หน้า 2)",
+                exp: "Genetic mutation (การกลายพันธุ์ทางพันธุกรรม) จัดเป็น Stochastic / Hereditary effect ไม่ใช่ Deterministic effect"
             },
             {
-                q: "25. อวัยวะใดเมื่อได้รับปริมาณรังสีจำนวนน้อยก็สามารถเกิดผลของ Deterministic Radiation Effects ได้ (มีความไวสูง)",
+                q: "25. อวัยวะใดเมื่อได้รับปริมาณรังสีจำนวนน้อยก็สามารถเกิดผลของ Deterministic Radiation Effects ได้",
                 options: [
                     "Skin",
                     "Ovary",
@@ -601,22 +675,26 @@
                     "Bone Marrow"
                 ],
                 ans: 4,
-                exp: "Bone marrow (ไขกระดูก) และ Gonad มีเซลล์ที่มีอัตราการแบ่งตัวสูงมาก จึงมีความไวต่อรังสีสูงมาก (High radiosensitivity ตามกฎของ Bergonie-Tribondeau)"
+                chapter: "บทที่ 4-5: Radiosensitivity & บทที่ 6: Acute and Late Reactions",
+                ref: "4_5 Radiosensitivity (หน้า 21) & 6 Acute and Late Reactions (หน้า 19)",
+                exp: "Bone marrow (ไขกระดูก) มีความไวต่อรังสีสูงมาก (Very High Radiosensitivity) ตามกฎของ Bergonie & Tribondeau เนื่องจากเซลล์ต้นกำเนิดเม็ดเลือดแบ่งตัวเร็วมาก"
             },
             {
-                q: "26. ข้อมูลผลของ Ionizing radiation ที่ทำให้เกิด Carcinogenic Effects ในมนุษย์ได้มาอย่างไร",
+                q: "26. ผลของ Ionizing radiation ที่ทำให้เกิด Carcinogenic Effects ได้มาอย่างไร",
                 options: [
-                    "Animal studies เท่านั้น",
-                    "Human experiment เท่านั้น",
-                    "Atomic bomb survivors เท่านั้น",
+                    "Animal studies",
+                    "Human experiment",
+                    "Atomic bomb survivors",
                     "Animal studies และ Human experiment",
                     "Animal studies และ Atomic bomb survivors"
                 ],
                 ans: 4,
-                exp: "ข้อมูลด้าน Carcinogenesis มาจากการทดลองในสัตว์ทดลอง (Animal studies) และการติดตามผลทางระบาดวิทยาในกลุ่มผู้รอดชีวิตจากระเบิดปรมาณู (Atomic bomb survivors)"
+                chapter: "บทที่ 7: Carcinogenesis",
+                ref: "7 Carcinogenesis (หน้า 21-23)",
+                exp: "หลักฐานการเกิดมะเร็งจากรังสีได้มาจากการทดลองในสัตว์ (Animal studies) และการศึกษาทางระบาดวิทยาในมนุษย์ เช่น ผู้รอดชีวิตจากระเบิดปรมาณู (Atomic bomb survivors) ไม่ได้มาจากการทดลองกับมนุษย์โดยตรง"
             },
             {
-                q: "27. บุคคลกลุ่มใดไม่ได้รับผลกระทบที่เกิดจากการได้รับรังสีโดยตรงแล้วทำให้เกิด Carcinogenic Effects (ตัวอย่างในประวัติศาสตร์)",
+                q: "27. บุคคลกลุ่มใดไม่ได้รับผลกระทบที่เกิดจากการได้รับรังสีโดยตรงแล้วทำให้เกิด Carcinogenic Effects (ในแง่หลักฐานทางประวัติศาสตร์)",
                 options: [
                     "Radiologists ยุคแรก",
                     "Uranium miners",
@@ -625,10 +703,12 @@
                     "Atomic bomb survivors"
                 ],
                 ans: 0,
-                exp: "ทุกกลุ่มในตัวเลือกเป็นกลุ่มคลาสสิกที่ได้รับรังสี โดยนักรังสีรุ่นแรก (Early Radiologists) มีประวัติเกิดมะเร็งผิวหนังและลูคีเมียเช่นกัน"
+                chapter: "บทที่ 7: Carcinogenesis",
+                ref: "7 Carcinogenesis (หน้า 21, 34)",
+                exp: "ทุกกลุ่มในตัวเลือกเป็นประชากรกลุ่มคลาสสิกที่พบอุบัติการณ์มะเร็งสูงขึ้นอย่างมีนัยสำคัญจากรังสี (Early radiologists = skin cancer & leukemia)"
             },
             {
-                q: "28. ข้อใดเรียงลำดับขั้นตอนของขบวนการเกิดมะเร็ง (Carcinogenesis) ได้ถูกต้อง",
+                q: "28. ข้อใดเรียงลำดับขั้นตอนของขบวนการ Carcinogenesis ได้ถูกต้อง",
                 options: [
                     "Initiation, Promotion, Progression, Transformation",
                     "Initiation, Progression, Promotion, Transformation",
@@ -637,7 +717,9 @@
                     "Initiation, Transformation, Progression, Promotion"
                 ],
                 ans: 2,
-                exp: "ขั้นตอนของการเกิดมะเร็งตามลำดับ: Initiation (การเริ่มต้นกลายพันธุ์) → Promotion (การกระตุ้นแบ่งตัว) → Transformation → Progression (การลุกลามและแพร่กระจาย)"
+                chapter: "บทที่ 7: Carcinogenesis",
+                ref: "7 Carcinogenesis (หน้า 42-43)",
+                exp: "ขั้นตอนการเกิดมะเร็ง: Initiation (DNA กลายพันธุ์) → Promotion (เพิ่มจำนวนเซลล์ผิดปกติ) → Transformation (เปลี่ยนเป็นเซลล์มะเร็ง) → Progression (ลุกลามและแพร่กระจาย)"
             },
             {
                 q: "29. ข้อใดกล่าวถึง Radiation induced Carcinogenesis ได้ถูกต้อง",
@@ -649,7 +731,9 @@
                     "การใช้รังสีพวก High LET ที่ High Dose Rate จะเกิด Carcinogen effect สูงกว่า"
                 ],
                 ans: 1,
-                exp: "สำหรับ High LET (เช่น นิวตรอน) มีปรากฏการณ์ Inverse dose-rate effect โดยที่ Low dose rate อาจทำให้เกิด G2 block และการสะสมเซลล์ในระยะที่ไวต่อการกลายพันธุ์ ทำให้ Carcinogenic risk สูงกว่า"
+                chapter: "บทที่ 7: Carcinogenesis",
+                ref: "7 Carcinogenesis (หน้า 53)",
+                exp: "ในรังสี High LET (เช่น นิวตรอน) การฉายแบบ Low Dose Rate (LDR) จะทำให้เซลล์ติดค้างในระยะ G2 block ซึ่งเป็นระยะที่ไวต่อการกลายพันธุ์สูงมาก จึงทำให้เกิดผลมะเร็งสูงกว่า (Inverse dose-rate effect)"
             },
             {
                 q: "30. ข้อใดกล่าวถึงการเกิดต้อกระจก (Cataract) ได้ถูกต้อง",
@@ -661,7 +745,9 @@
                     "ภาวะที่เลนส์ของนัยน์ตาเกิดการขุ่น มีผลทำให้ต่อการมองเห็นไม่ชัดเจน"
                 ],
                 ans: 4,
-                exp: "ต้อกระจก (Radiation-induced Cataract) คือภาวะที่เลนส์ตาเกิดความขุ่นมัว บดบังการมองเห็น โดยจัดเป็น Deterministic late effect ที่มี threshold dose"
+                chapter: "บทที่ 6: Acute and Late Reactions & บทที่ 7: Carcinogenesis",
+                ref: "6 Acute and Late Reactions (หน้า 32) & 7 Carcinogenesis (หน้า 2)",
+                exp: "Cataract คือภาวะที่เลนส์ตาขุ่นมัวจากการได้รับรังสีบดบังการมองเห็น โดยเป็นผลแบบ Deterministic Late Effect ที่มี Threshold dose"
             },
             {
                 q: "31. ข้อใดไม่ถูกต้องเกี่ยวกับผลกระทบของรังสีต่อชีวโมเลกุล\n1. รังสีชนิด alpha ส่งผลกระทบต่อชีวโมเลกุลน้อยกว่ารังสีชนิด gamma\n2. รังสีชนิด high LET สามารถเกิดการทำลายที่รุนแรงกว่าแบบ low LET\n3. รังสีส่งผลกระทบต่อชีวโมเลกุลที่มี Covalent bond แบบพันธะเดี่ยวมากกว่าแบบพันธะคู่\n4. รังสีชนิด low LET มักก่อให้เกิดความเสียหายของชีวโมเลกุลโดยกระบวนการ indirect action\n5. รังสีชนิด high LET มักทำให้เกิด single-strand break มากกว่า ส่วนรังสีชนิด low LET มักทำให้เกิด double-strand break มากกว่า",
@@ -673,10 +759,12 @@
                     "1, 3 และ 5"
                 ],
                 ans: 4,
-                exp: "ข้อที่ไม่ถูกต้องคือ 1 (แอลฟาทำลายรุนแรงกว่าแกมมา), 3 (พันธะคู่ไวต่อการแตกหักมากกว่าพันธะเดี่ยว) และ 5 (High LET ก่อให้เกิด Double-strand breaks มากกว่า Single-strand breaks)"
+                chapter: "บทที่ 2: DNA Damage & บทที่ 4-5: Radiosensitivity",
+                ref: "2 DNA Damage (หน้า 18, 28, 29) & 4_5 Radiosensitivity",
+                exp: "ข้อที่ผิดคือ 1 (แอลฟาเป็น high LET ทำลายรุนแรงกว่าแกมมา), 3 (พันธะคู่ถูกทำลายได้ง่ายกว่าพันธะเดี่ยว) และ 5 (High LET ก่อให้เกิด DSB มากกว่า ส่วน Low LET ก่อให้เกิด SSB มากกว่า)"
             },
             {
-                q: "32. ข้อใดคือความเสียหายของ DNA ที่มีโอกาสทำให้เซลล์ตาย (Cell death) มากที่สุด",
+                q: "32. ข้อใดคือความเสียหายของ DNA ที่มีโอกาสทำให้เซลล์ตายมากที่สุด",
                 options: [
                     "Base damage",
                     "Single-strand break",
@@ -685,10 +773,12 @@
                     "Inter-strand crosslink"
                 ],
                 ans: 2,
-                exp: "Double-strand breaks (DSBs) จัดเป็นความเสียหายที่ซ่อมแซมได้ยากที่สุด และเป็นสาเหตุหลักที่นำไปสู่ Chromosome aberration และ Cell death"
+                chapter: "บทที่ 2: DNA Damage & บทที่ 3: Effects on cells",
+                ref: "2 DNA Damage (หน้า 29) & 3 Effects on cells (หน้า 11)",
+                exp: "Double-strand break (DSB) คือสาเหตุหลักที่ทำให้เซลล์สูญเสียความสามารถในการแบ่งตัว (Loss of reproductive integrity) และนำไปสู่การตายของเซลล์มากที่สุด"
             },
             {
-                q: "33. จากรูป จงจับคู่ความเสียหายของ DNA ให้ถูกต้อง (A: เบสเปลี่ยน, B: เบสหาย, C: สายคู่ขาด, D: สายเดี่ยวขาด)",
+                q: "33. จงจับคู่ภาพและความเสียหายของ DNA (A: เบสหลุดหาย, B: เบสเปลี่ยนชนิด, C: สายดีเอ็นเอคู่ขาด, D: สายดีเอ็นเอเดี่ยวขาด)",
                 options: [
                     "A- Base substitution / B- Base deletion / C- Double-strand break / D- Single-strand break",
                     "A- Base substitution / B- Single-strand break / C- Double-strand break / D- Base deletion",
@@ -697,10 +787,12 @@
                     "A- Single-strand break / B- Base substitution / C- Double-strand break / D- Single-strand break"
                 ],
                 ans: 2,
-                exp: "แผนภาพ A คือ Base deletion, B คือ Base substitution, C คือ Double-strand break (เกิดจาก High LET), D คือ Single-strand break (เกิดจาก Low LET)"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 26, 28, 29)",
+                exp: "A = Base deletion, B = Base substitution, C = Double-strand break (เกิดจาก High LET), D = Single-strand break (เกิดจาก Low LET)"
             },
             {
-                q: "34. กระบวนการซ่อมแซมใดใช้สำหรับ double-strand breaks (DSBs)\n1. Mismatch repair\n2. Base excision repair\n3. Nucleotide excision repair\n4. Homologous recombination (HR)\n5. Nonhomologous end joining (NHEJ)",
+                q: "34. กระบวนการซ่อมแซมใดใช้สำหรับ double-strand breaks\n1. Mismatch repair\n2. Base excision repair\n3. Nucleotide excision repair\n4. Homologous recombination\n5. Nonhomologous end joining",
                 options: [
                     "1 และ 2",
                     "2 และ 3",
@@ -709,10 +801,12 @@
                     "4 และ 5"
                 ],
                 ans: 4,
-                exp: "Homologous recombination (HR) และ Nonhomologous end joining (NHEJ) เป็นสองกลไกหลักของเซลล์ในการซ่อมแซม Double-strand breaks"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 41, 46, 47)",
+                exp: "การซ่อมแซม Double-strand breaks (DSBs) อาศัย 2 กลไกหลักคือ Homologous recombination (HR; error-free) และ Nonhomologous end joining (NHEJ; error-prone)"
             },
             {
-                q: "35. ข้อใดไม่ใช่ผลกระทบของรังสีต่อโปรตีนโดยตรง\n1. Lipid peroxidation\n2. Polypeptide translocation\n3. Polypeptide chain scission\n4. Polymerization (cross-linking)\n5. Chemical change in amino acid",
+                q: "35. ข้อใดไม่ใช่ผลกระทบของรังสีต่อโปรตีน\n1. Lipid peroxidation\n2. Polypeptide translocation\n3. Polypeptide chain scission\n4. Polymerization (cross-linking)\n5. Chemical change in amino acid",
                 options: [
                     "1 และ 2",
                     "2 และ 3",
@@ -721,7 +815,9 @@
                     "4 และ 5"
                 ],
                 ans: 0,
-                exp: "ข้อ 1 เป็นผลต่อ Lipid (ไขมัน) และข้อ 2 Translocation เกิดกับโครโมโซม ไม่ใช่ผลต่อโปรตีน"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 48)",
+                exp: "ผลของรังสีต่อโปรตีน ได้แก่ Polymerization, Polypeptide chain scission และ Chemical changes in amino acid ส่วนข้อ 1 เป็นผลต่อไขมัน และข้อ 2 เป็นความผิดปกติของโครโมโซม"
             },
             {
                 q: "36. ข้อใดไม่ถูกต้องเกี่ยวกับผลกระทบของรังสีต่อ Lipid",
@@ -733,7 +829,9 @@
                     "รังสีส่งผลให้ Lipid membrane สูญเสียความสามารถในการควบคุมการผ่านเข้าออกของสารต่างๆ"
                 ],
                 ans: 1,
-                exp: "ข้อ ข. ไม่ถูกต้อง เพราะ Unsaturated lipid (ไขมันไม่อิ่มตัวที่มีพันธะคู่) ไวต่อการถูกทำลายจาก Free radicals ผ่าน Lipid peroxidation มากกว่า Saturated lipid"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 50)",
+                exp: "Unsaturated lipids (ไขมันไม่อิ่มตัวที่มีพันธะคู่) เป็นเป้าหมายหลักของการเกิด Lipid peroxidation และเสียหายจากรังสีได้มากกว่า Saturated lipids"
             },
             {
                 q: "37. ข้อใดไม่ถูกต้องเกี่ยวกับอนุมูลอิสระ (Free radicals)",
@@ -741,14 +839,16 @@
                     "สามารถทำปฏิกิริยากับสารอื่นได้ง่าย",
                     "เป็นโมเลกุลที่ไม่เสถียร มี Half-Life สั้น",
                     "เป็นโมเลกุลที่ไม่มีประจุเท่านั้น เช่น H2O2",
-                    "คืออะตอมหรือโมเลกุลที่มีอิเล็กตรอนที่ไม่มีคู่ (Unpaired electron)",
+                    "คืออะตอมหรือโมเลกุลที่มีอิเล็กตรอนที่ไม่มีคู่",
                     "เป็นโมเลกุลสำคัญที่เกิดจากผลกระทบของรังสีและก่อให้เกิดความเสียหายต่อสารชีวโมเลกุล"
                 ],
                 ans: 2,
-                exp: "Free radicals สามารถมีประจุบวก ประจุลบ หรือเป็นกลางก็ได้ (เช่น OH•, O2•-) และ H2O2 ไม่จัดเป็น free radical แต่เป็น Reactive Oxygen Species (ROS)"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 20, 52)",
+                exp: "Free radicals สามารถมีประจุบวก ประจุลบ หรือเป็นกลางก็ได้ และ H2O2 ไม่จัดเป็น Free radical (เพราะไม่มี Unpaired electron) แต่จัดเป็น Reactive Oxygen Species (ROS)"
             },
             {
-                q: "38. โมเลกุลหรือเอนไซม์ตัวไหน ทำหน้าที่เชื่อมสาย DNA ในขั้นตอนสุดท้ายของการซ่อมแซม",
+                q: "38. โมเลกุลตัวไหน ทำหน้าที่เชื่อมสาย DNA ในขั้นตอนสุดท้ายของการซ่อมแซม",
                 options: [
                     "DNA ligase",
                     "DNA helicase",
@@ -757,7 +857,9 @@
                     "DNA endonuclease"
                 ],
                 ans: 0,
-                exp: "DNA ligase ทำหน้าที่เชื่อมพันธะ phosphodiester bond ระหว่างสายนิวคลีโอไทด์ในขั้นตอนสุดท้ายของการซ่อมแซม DNA"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 42-47)",
+                exp: "DNA ligase (เช่น Ligase I, III, IV) ทำหน้าที่เชื่อมพันธะ phosphodiester ในขั้นตอนสุดท้ายของทุกกระบวนการซ่อมแซม DNA"
             },
             {
                 q: "39. ข้อใดไม่ถูกต้องเกี่ยวกับการตายของเซลล์\n1. การตายของเซลล์แบบ Necrosis เซลล์จะบวมและแตกออก\n2. เซลล์ที่ตายแบบ Apoptosis จะหดตัวและถูกจับกินโดยเซลล์ข้างเคียง\n3. ความเสียหายของ DNA ที่ไม่อาจซ่อมแซมได้มักนำไปสู่การตายของเซลล์\n4. การตายของเซลล์แบบ Apoptosis มักนำไปสู่การอักเสบของเนื้อเยื่อ (Inflammation)\n5. ปริมาณรังสีที่มากและรุนแรง (ex. 50 Gy) มักก่อให้เกิดการตายของเซลล์แบบ Apoptosis",
@@ -769,7 +871,9 @@
                     "4 และ 5"
                 ],
                 ans: 4,
-                exp: "ข้อ 4 ผิดเพราะ Apoptosis ไม่ทำให้เกิดการอักเสบ (Necrosis ทำให้เกิดการอักเสบ) และข้อ 5 ผิดเพราะรังสีขนาดสูงมากมักทำให้เกิด Necrosis หรือ Interphase death"
+                chapter: "บทที่ 3: Effects of Radiation on Cells",
+                ref: "3 Effects on cells (หน้า 12)",
+                exp: "ข้อ 4 ผิดเพราะ Apoptosis ไม่ก่อให้เกิดการอักเสบ (ป้องกันการอักเสบ) และข้อ 5 ผิดเพราะโดสรังสีสูงมาก (เช่น 50 Gy) จะทำให้เซลล์ตายแบบ Necrosis"
             },
             {
                 q: "40. ชีวโมเลกุลชนิดใดเป็น Target สำคัญ (Critical target) ที่ได้รับผลกระทบจากรังสีและนำไปสู่การตายของเซลล์มากที่สุด",
@@ -781,10 +885,12 @@
                     "Carbohydrate"
                 ],
                 ans: 0,
-                exp: "DNA ในนิวเคลียส คือ Critical Target สำคัญที่สุดในการอธิบายผลทางชีววิทยาและการตายของเซลล์จากรังสี"
+                chapter: "บทที่ 2: DNA Damage & บทที่ 3: Effects on cells",
+                ref: "2 DNA Damage (หน้า 3, 15) & 3 Effects on cells (หน้า 56)",
+                exp: "DNA เป็น Critical Target หลักของเซลล์ที่ถูกรังสีทำลายแล้วนำไปสู่การตายของเซลล์ (Cell killing)"
             },
             {
-                q: "41. ข้อใดไม่ถูกต้องเกี่ยวกับการศึกษาการรอดชีวิตของเซลล์ด้วยเทคนิค colony formation assay\n1. 1 colony เกิดมาจาก 1 single cell\n2. Survival fraction ที่ 0 Gy มีค่าเท่ากับ 1\n3. ค่า SF ที่ต่ำกว่า หมายถึงมีความไวต่อรังสีมากกว่า ค่า SF ที่สูงกว่า\n4. ในการทดลองไม่จำเป็นต้องทำการทดลองที่ 0 Gy เพื่อเทียบผลทุกครั้ง\n5. เป็นการศึกษาความสามารถของเซลล์ที่จะเจริญเติบโต (reproductive integrity)",
+                q: "41. ข้อใดไม่ถูกต้องเกี่ยวกับการศึกษาการรอดชีวิตของเซลล์ด้วยเทคนิค colony formation assay\n1. 1 colony เกิดมาจาก 1 single cell\n2. Survival fraction ที่ 0 Gy มีค่าเท่ากับ 1\n3. ค่า SF ที่ต่ำกว่า หมายถึงมีความไวต่อรังสีมากกว่า ค่า SF ที่สูงกว่า\n4. ในการทดลองไม่จำเป็นต้องทำการทดลองที่ 0 Gy เพื่อเทียบผลทุกครั้ง\n5. เป็นการศึกษาความสามารถของเซลล์ที่จะเจริญเติบโต reproductive integrity",
                 options: [
                     "1 และ 2",
                     "2 และ 3",
@@ -793,7 +899,9 @@
                     "ข้อ 4 ข้อเดียว (หรือ 1 และ 4)"
                 ],
                 ans: 2,
-                exp: "ข้อ 4 ไม่ถูกต้อง เพราะจำเป็นต้องมีกลุ่มควบคุมที่ 0 Gy ทุกครั้งเพื่อหาค่า Plating Efficiency (PE) มาใช้คำนวณ SF"
+                chapter: "บทที่ 3: Effects of Radiation on Cells",
+                ref: "3 Effects on cells (หน้า 36, 38)",
+                exp: "ข้อ 4 ผิด เพราะการทดลองจำเป็นต้องมีจานควบคุม 0 Gy ทุกครั้งเพื่อหาค่า Plating Efficiency (PE) มาปรับเทียบค่า SF ของกลุ่มที่ฉายรังสี"
             },
             {
                 q: "42. ข้อใดไม่ถูกต้องเกี่ยวกับ cell survival curve\n1. แกน y จะใช้เป็น linear scale ส่วนแกน x จะใช้เป็น logarithmic scale\n2. เมื่อเปรียบเทียบ survival curve ของเซลล์มะเร็ง 2 ชนิด เซลล์ที่มี curve สูงกว่า แสดงถึงความไวต่อรังสีที่มากกว่า\n3. เป็นกราฟที่ดูความสัมพันธ์ระหว่าง radiation dose กับ สัดส่วนของเซลล์ที่ยังสามารถดำรง reproductive integrity\n4. Survival curve ของ densely ionizing radiation (neutrons or α-rays) มีความชันกว่า survival curve ของ sparsely ionizing radiation (x-rays or γ-rays)\n5. ปัจจุบันได้ใช้ linear-quadratic model เพื่อมาอธิบาย ซึ่งมีสองส่วน ส่วน linear ที่ proportional to dose กับส่วน quadratic ที่ proportional to square of dose",
@@ -805,22 +913,26 @@
                     "4 และ 5"
                 ],
                 ans: 0,
-                exp: "ข้อ 1 ผิดเพราะแกน y เป็น Log scale และแกน x เป็น Linear scale ส่วนข้อ 2 ผิดเพราะ curve ที่อยู่สูงกว่าแปลว่าทนรังสีมากกว่า (Less sensitive/Radio-resistant)"
+                chapter: "บทที่ 3: Effects of Radiation on Cells",
+                ref: "3 Effects on cells (หน้า 46, 51)",
+                exp: "ข้อ 1 ผิด (แกน y เป็น Logarithmic scale, แกน x เป็น Linear scale) และข้อ 2 ผิด (Curve สูงกว่า = Surviving fraction สูงกว่า = ทนรังสีมากกว่า/ไวน้อยกว่า)"
             },
             {
-                q: "43. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับความสัมพันธ์ของ chromosome aberration และ cell survival ใน Linear-Quadratic model",
+                q: "43. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับความสัมพันธ์ของ chromosome aberration และ cell survival",
                 options: [
                     "จำนวน chromosome break ที่มากกว่า ส่งผลต่อโอกาสการรอดชีวิตที่น้อย",
                     "ที่ dose ต่ำโอกาสที่ chromosome break สองตำแหน่งจะมา interact กัน แปลผันตรงกับ dose",
-                    "ที่ dose ต่ำใน linear-quadratic plot chromosome break สองตำแหน่งเกิดจาก single electron track",
-                    "ที่ dose สูงใน linear-quadratic plot chromosome break สองตำแหน่งเกิดจาก two separate electron tracks",
+                    "ที่ dose ต่ำใน linear-quadratic plot chromosome break สองตำแหน่งเกิดจาก single electron",
+                    "ที่ dose สูงใน linear-quadratic plot chromosome break สองตำแหน่งเกิดจาก two separate electron",
                     "ที่ dose สูงโอกาสที่ chromosome break สองตำแหน่งจะมา interact กัน แปลผันตรงกับ square root of the dose"
                 ],
                 ans: 4,
-                exp: "ที่ Dose สูง โอกาสเกิด break สองตำแหน่งจะแปรผันตรงกับกำลังสองของโดส (Dose squared: D^2) ไม่ใช่ Square root"
+                chapter: "บทที่ 3: Effects on cells & บทที่ 2: DNA Damage",
+                ref: "3 Effects on cells (หน้า 54) & 2 DNA Damage (หน้า 37)",
+                exp: "ที่ Dose สูง โอกาสที่ 2 chromosome breaks จะมา interact กันเกิดเป็น lethal aberration จะแปรผันตรงกับกำลังสองของโดส (Proportional to Dose^2) ไม่ใช่ Square root"
             },
             {
-                q: "44. การศึกษาผลกระทบของรังสีในระดับโครโมโซม เพื่อใช้ประเมินปริมาณรังสีที่บุคคลได้รับทาง biodosimetry เทคนิคใดถูกใช้เป็น Gold standard",
+                q: "44. การศึกษาผลกระทบของรังสีในระดับโครโมโซม เพื่อใช้ประเมินปริมาณรังสีที่บุคคลได้รับ เช่นทาง biodosimetry เทคนิคใดถูกใช้เป็น gold standard",
                 options: [
                     "FISH",
                     "Translocation",
@@ -829,10 +941,12 @@
                     "Chromosome aberration"
                 ],
                 ans: 2,
-                exp: "Dicentric chromosome assay (DCA) ได้รับการยอมรับในระดับสากลว่าเป็น Gold standard ในการตรวจวัดปริมาณรังสีทางชีวภาพ (Biodosimetry)"
+                chapter: "บทที่ 2: DNA Damage and DNA Repair",
+                ref: "2 DNA Damage (หน้า 37)",
+                exp: "Dicentric assay (การนับ Dicentric chromosome ใน Lymphocytes) จัดเป็น Gold standard ในการทำ Biological dosimetry เพื่อประเมินปริมาณรังสีที่ร่างกายได้รับ"
             },
             {
-                q: "45. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ oxygen effect\n1. ค่า OER ของ x-ray จะอยู่ระหว่าง 2.5 ถึง 3.5\n2. Oxygen effect จะเกิดขึ้นต่อเมื่ออยู่ภายใต้สภาวะ oxygen 100% เท่านั้น\n3. ค่า OER ของ alpha particle จะมีค่าน้อยกว่า OER ของ x-ray แล้วเข้าใกล้ 1\n4. ค่า OER ของ neutrons จะมีค่ามากกว่า OER ของ x-ray เพราะมีการทำลายสูง\n5. ค่า oxygen enhancement ratio คือ ratio ของ dose ที่ใช้ทำลายเซลล์ภายใต้ hypoxic condition ต่อ aerated condition",
+                q: "45. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ oxygen effect\n1. ค่า OER ของ x-ray จะอยู่ระหว่าง 2.5 ถึง 3.5\n2. Oxygen effect จะเกิดขึ้นต่อเมื่ออยู่ภายใต้สถาวะ oxygen 100% เท่านั้น\n3. ค่า OER ของ alpha particle จะมีค่าน้อยกว่า OER ของ x-ray แล้วเข้าใกล้ 1\n4. ค่า OER ของ neutrons จะมีค่ามากกว่า OER ของ x-ray เพราะมีการทำลายสูง\n5. ค่า oxygen enhancement ratio คือ ratio ของ dose ที่ใช้ทำลายเซลล์ภายใต้ hypoxic condition ต่อ aerated condition ที่ได้ same biological effect",
                 options: [
                     "1 และ 2",
                     "2 และ 3",
@@ -841,7 +955,9 @@
                     "4 และ 5"
                 ],
                 ans: 2,
-                exp: "ข้อ 2 ผิดเพราะเพียงปริมาณ O2 เล็กน้อย (pO2 > 3 mmHg) ก็ส่งผลอย่างชัดเจน และข้อ 4 ผิดเพราะรังสี High LET อย่าง Neutron มีค่า OER ต่ำกว่า X-rays (OER neutron ~1.6)"
+                chapter: "บทที่ 4-5: Radiosensitivity and Factors",
+                ref: "4_5 Radiosensitivity (หน้า 50, 52)",
+                exp: "ข้อ 2 ผิดเพราะ Oxygen tension เพียง 0-30 mmHg (~0.5-2%) ก็ทำให้เกิด Oxygen effect ได้เกือบสูงสุดแล้ว และข้อ 4 ผิดเพราะนิวตรอนเป็นรังสี high LET ค่า OER (~1.6) จะน้อยกว่า x-ray (~2.5-3.5)"
             },
             {
                 q: "46. ข้อใดกล่าวถูกต้องเกี่ยวกับ dose-rate effect\n1. เมื่อ dose rate เพิ่มขึ้น และ exposure time นานขึ้น จะมีเซลล์รอดชีวิตมากขึ้น\n2. เมื่อเพิ่ม dose rate ระยะเวลาในการฉายเพื่อให้ได้ปริมาณรังสีเท่าเดิม จะใช้เวลาสั้นลง\n3. Dose-rate effect ที่สำคัญกับ radiotherapy เกิดจากการซ่อมแซมของ lethal damage ที่เกิดขึ้น\n4. Dose-rate effect ที่สำคัญกับ radiotherapy เกิดจากการซ่อมแซมของ sublethal damage ที่เกิดขึ้นระหว่าง long radiation exposure\n5. Dose-rate effect ที่สำคัญกับ radiotherapy เกิดจากการซ่อมแซมของ potential lethal damage ที่เกิดขึ้นระหว่าง long radiation exposure",
@@ -853,19 +969,23 @@
                     "4 และ 5"
                 ],
                 ans: 3,
-                exp: "ข้อที่ถูกต้องคือ ข้อ 2 (Dose rate สูงใช้เวลาสั้นลง) และ ข้อ 4 (ผลของ Dose rate เกิดจากการเปิดโอกาสให้เซลล์ซ่อมแซม Sublethal damage ได้ระหว่างที่ฉายรังสีอัตราต่ำ)"
+                chapter: "บทที่ 4-5: Radiosensitivity and Factors",
+                ref: "4_5 Radiosensitivity (หน้า 44, 46)",
+                exp: "ข้อ 2 ถูกต้อง (Dose rate สูงใช้เวลาสั้นลง) และข้อ 4 ถูกต้อง (Dose-rate effect เกิดจากการซ่อมแซม Sublethal damage (SLD) ที่เกิดขึ้นในระหว่างการได้รับรังสีเป็นเวลานาน)"
             },
             {
-                q: "47. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ Inverse dose-rate effect",
+                q: "47. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ inverse dose-rate effect",
                 options: [
                     "เมื่อ dose rate ลดลง จะมีเซลล์ที่รอดชีวิตน้อยลง",
                     "เมื่อ dose rate ลดลง ประสิทธิภาพในการทำลายเซลล์จะมากขึ้น",
                     "เมื่อ dose rate ลดลงและ exposure time นานขึ้น จะมีเซลล์ที่รอดชีวิตมากขึ้น",
                     "ที่ high dose-rate irradiation เซลล์ถูก frozen หรือหยุดใน phase ที่โดนฉายรังสี",
-                    "ที่ low dose-rate irradiation เซลล์สามารถเคลื่อนที่ไปใน cell cycle ได้และถูกหยุดใน radiosensitive phase (G2/M)"
+                    "ที่ low dose-rate irradiation เซลล์สามารถเคลื่อนที่ไปใน cell cycle ได้และถูกหยุดใน radiosensitive phase"
                 ],
                 ans: 2,
-                exp: "ข้อ ค. ไม่ถูกต้อง เพราะ Inverse dose-rate effect คือสภาวะที่การลด dose rate ลงกลับทำให้เซลล์รอดชีวิต 'น้อยลง' (ตายมากขึ้น) เนื่องจากการสะสมของเซลล์ในระยะ G2/M ที่ไวต่อรังสี"
+                chapter: "บทที่ 4-5: Radiosensitivity and Factors",
+                ref: "4_5 Radiosensitivity (หน้า 47)",
+                exp: "ข้อ ค. ไม่ถูกต้อง เพราะ Inverse dose-rate effect คือปรากฏการณ์ที่เมื่อลด dose rate ลงกลับทำให้เซลล์รอดชีวิตลดลง (ตายมากขึ้น) เนื่องจากการเคลื่อนตัวและสะสมของเซลล์ในระยะ G2 block ที่ไวต่อรังสี"
             }
         ];
 
@@ -892,15 +1012,17 @@
                 });
 
                 card.innerHTML = `
-                    <div class="q-header">
+                    <div class="q-meta">
                         <span class="q-number">ข้อที่ ${index + 1}</span>
-                        <div class="q-title">${item.q.replace(/^\d+\.\s*/, '')}</div>
+                        <span class="chapter-tag">📚 ${item.chapter}</span>
                     </div>
+                    <div class="q-title">${item.q.replace(/^\d+\.\s*/, '')}</div>
                     <div class="options-list">
                         ${optionsHtml}
                     </div>
                     <div class="explanation" id="exp-${index}">
-                        <strong>คำอธิบาย:</strong> ${item.exp}
+                        <div class="ref-badge">📖 อ้างอิง: ${item.ref}</div>
+                        <div><strong>คำอธิบาย:</strong> ${item.exp}</div>
                     </div>
                 `;
                 container.appendChild(card);
@@ -908,16 +1030,14 @@
         }
 
         function selectOption(qIdx, optIdx) {
-            if (userAnswers[qIdx] !== undefined) return; // Prevent changing after answered
+            if (userAnswers[qIdx] !== undefined) return;
 
             userAnswers[qIdx] = optIdx;
             const item = quizData[qIdx];
 
-            // Disable all radio buttons in this question
             const radios = document.getElementsByName(`q${qIdx}`);
             radios.forEach(r => r.disabled = true);
 
-            // Highlight Correct / Wrong
             for (let i = 0; i < item.options.length; i++) {
                 const optEl = document.getElementById(`opt-${qIdx}-${i}`);
                 optEl.classList.add('disabled');
@@ -929,11 +1049,9 @@
                 }
             }
 
-            // Show Explanation
             const expEl = document.getElementById(`exp-${qIdx}`);
             if (expEl) expEl.style.display = 'block';
 
-            // Calculate live score
             if (optIdx === item.ans) {
                 score++;
             }
