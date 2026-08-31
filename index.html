@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แบบทดสอบกลางภาค รังสีชีววิทยา (Radiobiology)</title>
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -33,7 +34,7 @@
             background-color: var(--neutral-bg);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 80px;
+            padding-bottom: 120px;
         }
 
         header {
@@ -133,6 +134,7 @@
             font-size: 1.05rem;
             font-weight: 600;
             color: var(--text-main);
+            white-space: pre-line;
         }
 
         .options-list {
@@ -153,7 +155,7 @@
             user-select: none;
         }
 
-        .option-item:hover {
+        .option-item:hover:not(.disabled) {
             border-color: var(--primary);
             background-color: #f0f9ff;
         }
@@ -166,23 +168,22 @@
             cursor: pointer;
         }
 
-        .option-item.selected {
-            border-color: var(--primary);
-            background-color: var(--primary-light);
+        .option-item.disabled {
+            cursor: default;
         }
 
         /* Result Styles */
         .option-item.correct {
             border-color: var(--success) !important;
             background-color: var(--success-light) !important;
-            color: #065f46;
-            font-weight: 500;
+            color: #065f46 !important;
+            font-weight: 600;
         }
 
         .option-item.wrong {
             border-color: var(--danger) !important;
             background-color: var(--danger-light) !important;
-            color: #991b1b;
+            color: #991b1b !important;
         }
 
         .explanation {
@@ -196,119 +197,73 @@
             display: none;
         }
 
-        .control-panel {
-            background: white;
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            margin-top: 2rem;
-            text-align: center;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        button {
-            padding: 0.75rem 1.5rem;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .btn-submit {
-            background-color: var(--primary);
-            color: white;
-        }
-        .btn-submit:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-show-all {
-            background-color: #059669;
-            color: white;
-        }
-        .btn-show-all:hover {
-            background-color: #047857;
-            transform: translateY(-2px);
-        }
-
-        .btn-reset {
-            background-color: #f1f5f9;
-            color: #475569;
-        }
-        .btn-reset:hover {
-            background-color: #e2e8f0;
-            color: var(--text-main);
-        }
-
-        /* Floating Top Button */
-        .btn-floating-top {
+        /* Floating Action Group */
+        .floating-action-group {
             position: fixed;
             bottom: 25px;
             right: 25px;
-            background-color: var(--primary);
-            color: white;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            border: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+            align-items: flex-end;
+        }
+
+        .fab-btn {
+            background-color: white;
+            color: var(--text-main);
+            border-radius: 50px;
+            padding: 0.65rem 1.1rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            border: 1.5px solid var(--border);
             cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            transition: transform 0.2s, background-color 0.2s;
-            z-index: 999;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
         }
 
-        .btn-floating-top:hover {
+        .fab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .fab-btn.btn-top {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+
+        .fab-btn.btn-top:hover {
             background-color: var(--primary-dark);
-            transform: scale(1.1);
         }
 
-        .score-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
+        .fab-btn.btn-answers {
+            background-color: #059669;
+            color: white;
+            border-color: #059669;
         }
 
-        .modal-content {
-            background: white;
-            border-radius: 20px;
-            max-width: 450px;
-            width: 100%;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            animation: popIn 0.3s ease-out;
+        .fab-btn.btn-answers:hover {
+            background-color: #047857;
         }
 
-        @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .fab-btn.btn-reset {
+            background-color: #fff;
+            color: #475569;
         }
 
-        .score-badge {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 1rem 0;
+        .fab-btn.btn-reset:hover {
+            background-color: #f1f5f9;
+            color: var(--danger);
         }
     </style>
 </head>
@@ -316,36 +271,34 @@
 
     <header id="top">
         <h1>แบบทดสอบวัดผลการเรียนรู้ รังสีชีววิทยา (Radiobiology)</h1>
-        <p>ข้อสอบปรนัยทั้งหมด 47 ข้อ (อ้างอิงเนื้อหาตามเอกสารการสอน 2026)</p>
+        <p>ข้อสอบปรนัยทั้งหมด 47 ข้อ (ระบบเฉลยทันทีรายข้อ)</p>
     </header>
 
     <div class="container">
+        <!-- Status Bar -->
         <div class="status-card">
             <div>ทำแล้ว: <span id="answered-count">0</span>/47 ข้อ</div>
             <div class="progress-bar-container">
                 <div class="progress-bar" id="progress-bar"></div>
             </div>
-            <div class="score-box" id="live-score"></div>
+            <div class="score-box" id="live-score">คะแนน: 0/47</div>
         </div>
 
+        <!-- Questions Container -->
         <div id="quiz-container"></div>
-
-        <div class="control-panel">
-            <button class="btn-submit" onclick="submitQuiz()">📊 ส่งคำตอบและตรวจคะแนน</button>
-            <button class="btn-show-all" onclick="showAllAnswers()">💡 แสดงเฉลยทุกข้อทันที</button>
-            <button class="btn-reset" onclick="resetQuiz()">🔄 เริ่มทำใหม่</button>
-        </div>
     </div>
 
-    <button class="btn-floating-top" onclick="scrollToTop()" title="กลับไปข้อแรก">⬆</button>
-
-    <div class="score-modal" id="scoreModal">
-        <div class="modal-content">
-            <h2>ผลการทดสอบของคุณ</h2>
-            <div class="score-badge" id="modalScore">0 / 47</div>
-            <p id="modalFeedback" style="color: var(--text-sub); margin-bottom: 1.5rem;"></p>
-            <button class="btn-submit" style="width: 100%;" onclick="closeModal()">ดูเฉลยละเอียดรายข้อ</button>
-        </div>
+    <!-- Floating Action Group -->
+    <div class="floating-action-group">
+        <button class="fab-btn btn-answers" onclick="showAllAnswers()" title="ดูเฉลยทุกข้อ">
+            <span>💡</span> เฉลยทุกข้อ
+        </button>
+        <button class="fab-btn btn-reset" onclick="resetQuiz()" title="เริ่มทำใหม่">
+            <span>🔄</span> เริ่มใหม่
+        </button>
+        <button class="fab-btn btn-top" onclick="scrollToTop()" title="กลับไปข้อแรก">
+            ⬆
+        </button>
     </div>
 
     <script>
@@ -672,7 +625,7 @@
                     "Atomic bomb survivors"
                 ],
                 ans: 0,
-                exp: "ทุกกลุ่มในตัวเลือกเป็นกลุ่มคลาสสิกที่ได้รับรังสี แต่โจทย์มุ่งเน้นการตรวจสอบข้อมูลทางประวัติศาสตร์ ซึ่งนักรังสีรุ่นแรก (Early Radiologists) มีอุบัติการณ์เกิดมะเร็งผิวหนังและลูคีเมียเช่นกัน"
+                exp: "ทุกกลุ่มในตัวเลือกเป็นกลุ่มคลาสสิกที่ได้รับรังสี โดยนักรังสีรุ่นแรก (Early Radiologists) มีประวัติเกิดมะเร็งผิวหนังและลูคีเมียเช่นกัน"
             },
             {
                 q: "28. ข้อใดเรียงลำดับขั้นตอนของขบวนการเกิดมะเร็ง (Carcinogenesis) ได้ถูกต้อง",
@@ -917,6 +870,7 @@
         ];
 
         let userAnswers = {};
+        let score = 0;
 
         function renderQuiz() {
             const container = document.getElementById('quiz-container');
@@ -954,16 +908,35 @@
         }
 
         function selectOption(qIdx, optIdx) {
+            if (userAnswers[qIdx] !== undefined) return; // Prevent changing after answered
+
             userAnswers[qIdx] = optIdx;
-            
-            // Highlight selected
-            for (let i = 0; i < quizData[qIdx].options.length; i++) {
+            const item = quizData[qIdx];
+
+            // Disable all radio buttons in this question
+            const radios = document.getElementsByName(`q${qIdx}`);
+            radios.forEach(r => r.disabled = true);
+
+            // Highlight Correct / Wrong
+            for (let i = 0; i < item.options.length; i++) {
                 const optEl = document.getElementById(`opt-${qIdx}-${i}`);
-                if (optEl) {
-                    optEl.classList.remove('selected');
+                optEl.classList.add('disabled');
+                
+                if (i === item.ans) {
+                    optEl.classList.add('correct');
+                } else if (i === optIdx) {
+                    optEl.classList.add('wrong');
                 }
             }
-            document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+
+            // Show Explanation
+            const expEl = document.getElementById(`exp-${qIdx}`);
+            if (expEl) expEl.style.display = 'block';
+
+            // Calculate live score
+            if (optIdx === item.ans) {
+                score++;
+            }
 
             updateProgress();
         }
@@ -973,63 +946,34 @@
             document.getElementById('answered-count').innerText = answered;
             const percentage = (answered / quizData.length) * 100;
             document.getElementById('progress-bar').style.width = `${percentage}%`;
-        }
-
-        function submitQuiz() {
-            let score = 0;
-            quizData.forEach((item, index) => {
-                const userChoice = userAnswers[index];
-                const expEl = document.getElementById(`exp-${index}`);
-                expEl.style.display = 'block';
-
-                for (let i = 0; i < item.options.length; i++) {
-                    const optEl = document.getElementById(`opt-${index}-${i}`);
-                    optEl.classList.remove('correct', 'wrong');
-                    
-                    if (i === item.ans) {
-                        optEl.classList.add('correct');
-                    } else if (userChoice === i) {
-                        optEl.classList.add('wrong');
-                    }
-                }
-
-                if (userChoice === item.ans) {
-                    score++;
-                }
-            });
-
-            document.getElementById('live-score').innerText = `คะแนนที่ได้: ${score}/${quizData.length}`;
-            
-            // Show modal
-            document.getElementById('modalScore').innerText = `${score} / ${quizData.length}`;
-            let feedback = "สู้ๆ นะเพื่อน ทบทวนอีกนิดเกรด A แน่นอน!";
-            if (score >= 40) feedback = "ยอดเยี่ยมมากเพื่อน! แม่นยำทุกหัวข้อระดับท็อป!";
-            else if (score >= 30) feedback = "เก่งมาก! ผ่านเกณฑ์ระดับดี ทวนจุดที่พลาดอีกหน่อยพร้อมสอบเลย";
-            document.getElementById('modalFeedback').innerText = feedback;
-            document.getElementById('scoreModal').style.display = 'flex';
+            document.getElementById('live-score').innerText = `คะแนน: ${score}/${quizData.length}`;
         }
 
         function showAllAnswers() {
             quizData.forEach((item, index) => {
                 const expEl = document.getElementById(`exp-${index}`);
-                expEl.style.display = 'block';
+                if (expEl) expEl.style.display = 'block';
+
+                const radios = document.getElementsByName(`q${index}`);
+                radios.forEach(r => r.disabled = true);
 
                 for (let i = 0; i < item.options.length; i++) {
                     const optEl = document.getElementById(`opt-${index}-${i}`);
-                    optEl.classList.remove('wrong');
-                    if (i === item.ans) {
-                        optEl.classList.add('correct');
+                    if (optEl) {
+                        optEl.classList.add('disabled');
+                        if (i === item.ans) {
+                            optEl.classList.add('correct');
+                        }
                     }
                 }
             });
-            document.getElementById('live-score').innerText = `แสดงเฉลยครบทุกข้อแล้ว`;
         }
 
         function resetQuiz() {
             userAnswers = {};
+            score = 0;
             renderQuiz();
             updateProgress();
-            document.getElementById('live-score').innerText = '';
             scrollToTop();
         }
 
@@ -1040,11 +984,6 @@
             });
         }
 
-        function closeModal() {
-            document.getElementById('scoreModal').style.display = 'none';
-        }
-
-        // Initialize on load
         window.onload = () => {
             renderQuiz();
         };
