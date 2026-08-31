@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบกลางภาค รังสีชีววิทยา (Radiobiology)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --neutral-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--neutral-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a, #0284c7);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #bae6fd;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: -20px auto 0;
+            padding: 0 1rem;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            border: 1px solid var(--border);
+        }
+
+        .progress-bar-container {
+            flex-grow: 1;
+            margin: 0 1.5rem;
+            background-color: #f1f5f9;
+            height: 10px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .score-box {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .question-card:hover {
+            border-color: #cbd5e1;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .q-number {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .q-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+            user-select: none;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background-color: #f0f9ff;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.85rem;
+            accent-color: var(--primary);
+            width: 1.15rem;
+            height: 1.15rem;
+            cursor: pointer;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        /* Result Styles */
+        .option-item.correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-light) !important;
+            color: #065f46;
+            font-weight: 500;
+        }
+
+        .option-item.wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-light) !important;
+            color: #991b1b;
+        }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 0.85rem 1.1rem;
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            color: #334155;
+            display: none;
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-show-all {
+            background-color: #059669;
+            color: white;
+        }
+        .btn-show-all:hover {
+            background-color: #047857;
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+        .btn-reset:hover {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        /* Floating Top Button */
+        .btn-floating-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 999;
+        }
+
+        .btn-floating-top:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .score-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .score-badge {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <h1>แบบทดสอบวัดผลการเรียนรู้ รังสีชีววิทยา (Radiobiology)</h1>
+        <p>ข้อสอบปรนัยทั้งหมด 47 ข้อ (อ้างอิงเนื้อหาตามเอกสารการสอน 2026)</p>
+    </header>
+
+    <div class="container">
+        <div class="status-card">
+            <div>ทำแล้ว: <span id="answered-count">0</span>/47 ข้อ</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="score-box" id="live-score"></div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="control-panel">
+            <button class="btn-submit" onclick="submitQuiz()">📊 ส่งคำตอบและตรวจคะแนน</button>
+            <button class="btn-show-all" onclick="showAllAnswers()">💡 แสดงเฉลยทุกข้อทันที</button>
+            <button class="btn-reset" onclick="resetQuiz()">🔄 เริ่มทำใหม่</button>
+        </div>
+    </div>
+
+    <button class="btn-floating-top" onclick="scrollToTop()" title="กลับไปข้อแรก">⬆</button>
+
+    <div class="score-modal" id="scoreModal">
+        <div class="modal-content">
+            <h2>ผลการทดสอบของคุณ</h2>
+            <div class="score-badge" id="modalScore">0 / 47</div>
+            <p id="modalFeedback" style="color: var(--text-sub); margin-bottom: 1.5rem;"></p>
+            <button class="btn-submit" style="width: 100%;" onclick="closeModal()">ดูเฉลยละเอียดรายข้อ</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "1. ข้อใดเป็นการเรียงระดับโครงสร้างของสิ่งมีชีวิตได้อย่างถูกต้อง",
+                options: [
+                    "Cell → Organ → Tissue → Organ system → Organism",
+                    "Cell → Organ → Tissue → Organism → Organ system",
+                    "Cell → Organ system → Organism → Organ → Tissue",
+                    "Cell → Tissue → Organ → Organ system → Organism",
+                    "Cell → Tissue → Organism → Organ system → Organ"
+                ],
+                ans: 3,
+                exp: "การเรียงลำดับโครงสร้างสิ่งมีชีวิตเริ่มจาก Cell → Tissue (เนื้อเยื่อ) → Organ (อวัยวะ) → Organ system (ระบบอวัยวะ) → Organism (สิ่งมีชีวิต)"
+            },
+            {
+                q: "2. ข้อใดคือกระบวนการที่ RNA ทำหน้าที่สังเคราะห์โปรตีน และเกิดขึ้นในโครงสร้างใด",
+                options: [
+                    "Hydrolysis / Lysosome",
+                    "Glycolysis / Cytoplasm",
+                    "Transcription / Nucleus",
+                    "Translation / Ribosome",
+                    "Acetyl CoA / Mitochondria"
+                ],
+                ans: 3,
+                exp: "Translation (การแปลรหัส) คือกระบวนการที่ mRNA ถูกนำมาใช้สังเคราะห์โปรตีน ซึ่งเกิดขึ้นที่ Ribosome"
+            },
+            {
+                q: "3. โครงสร้างใดของเซลล์ทำหน้าที่เกี่ยวกับ Transportation และ Modification สำหรับโปรตีนและไขมัน",
+                options: [
+                    "DNA",
+                    "RER",
+                    "Lysosome",
+                    "Golgi complex",
+                    "Endoplasmic Reticulum"
+                ],
+                ans: 3,
+                exp: "Golgi complex (Golgi apparatus) ทำหน้าที่ดัดแปลง (Modification), บรรจุ และขนส่ง (Transportation) โปรตีนและลิพิดไปยังเป้าหมาย"
+            },
+            {
+                q: "4. โครงสร้างใดของเซลล์สัมพันธ์กับกระบวนการ Apoptosis (Programmed cell death)",
+                options: [
+                    "SER",
+                    "Nucleus",
+                    "Mitochondria",
+                    "Lysosome",
+                    "Golgi complex"
+                ],
+                ans: 2,
+                exp: "Mitochondria ควบคุม Intrinsic pathway ของการเกิด Apoptosis ผ่านการปล่อยโปรตีน Cytochrome C และ SMACs เข้าสู่ไซโทพลาซึม"
+            },
+            {
+                q: "5. ข้อใดต่อไปนี้ถูกใช้เพื่อการติดต่อสื่อสารระหว่างเซลล์ (Cell-cell communication)",
+                options: [
+                    "Cell tubules",
+                    "Cell adhesions",
+                    "Cell detectors",
+                    "Cell junctions",
+                    "Cell productions"
+                ],
+                ans: 3,
+                exp: "Cell junctions เป็นโครงสร้างรอยต่อที่เชื่อมระหว่างเซลล์ ช่วยยึดเกาะและส่งผ่านสัญญาณ/สารสื่อสารระหว่างกัน"
+            },
+            {
+                q: "6. Cytoskeleton ชนิดใดมีการเคลื่อนที่เมื่อกล้ามเนื้อเกิดการหดตัว (Muscle contraction)",
+                options: [
+                    "Actin",
+                    "Keratin",
+                    "Myosin",
+                    "Desmin",
+                    "Tubulin"
+                ],
+                ans: 0,
+                exp: "Actin microfilament (ทำงานร่วมกับ Myosin) จะเกิดการเลื่อนผ่านกัน (Sliding filament mechanism) ทำให้เกิดการหดตัวของกล้ามเนื้อ"
+            },
+            {
+                q: "7. ข้อใดเป็น Adhesive protein ของ Extracellular matrix (ECM)",
+                options: [
+                    "Elastin",
+                    "Keratin",
+                    "Collagen",
+                    "Integrins",
+                    "Glycosaminoglycans"
+                ],
+                ans: 3,
+                exp: "Integrins คือ transmembrane receptor/adhesive protein สำคัญที่ช่วยยึดเกาะระหว่าง ECM กับ Cytoskeleton ภายในเซลล์"
+            },
+            {
+                q: "8. Blood-brain barrier (BBB) ทำหน้าที่เป็นเยื่อเลือกผ่าน มีรอยต่อระหว่างเซลล์ (Cell-cell junction) เป็นแบบใด และพบโปรตีนใดที่ยึด Plasma membrane เข้าด้วยกัน",
+                options: [
+                    "Gap junction / Connexins",
+                    "Tight junction / Occludins",
+                    "Adherens junction / Cadherins",
+                    "Adherens junction / Actin filament",
+                    "Adherens junction / Protein plaques"
+                ],
+                ans: 1,
+                exp: "BBB อาศัย Tight junction (Occluding junctions) โดยมีโปรตีนหลักคือ Occludins และ Claudins ทำหน้าที่ป้องกันสารแปลกปลอมรั่วซึมเข้าสู่สมอง"
+            },
+            {
+                q: "9. Na+/K+ pump อาศัยตัวกลางใดบน Plasma membrane ในการผ่านเข้า-ออกเซลล์",
+                options: [
+                    "G-protein",
+                    "Ion channel",
+                    "Tyrosine kinase",
+                    "Phospholipase C",
+                    "Serine/Tyrosine kinase"
+                ],
+                ans: 1,
+                exp: "Na+/K+ pump เป็น Transmembrane protein ที่ทำหน้าที่เป็น Ion channel / Active transport pump ลำเลียงไอออนเข้าออกจากเซลล์"
+            },
+            {
+                q: "10. ข้อใดไม่ใช่ผลกระทบของสารอนุมูลอิสระ (Free radical) ที่เกิดขึ้นกับเซลล์สิ่งมีชีวิต",
+                options: [
+                    "Cancer",
+                    "Phagocytosis",
+                    "DNA oxidation",
+                    "Gene mutation",
+                    "Oxidative stress"
+                ],
+                ans: 1,
+                exp: "Phagocytosis (การกลืนกินสิ่งแปลกปลอม) เป็นกระบวนการทางสรีรวิทยาของเซลล์เม็ดเลือดขาว ไม่ใช่ผลเสียโดยตรงที่เกิดจากการทำลายของ Free radical"
+            },
+            {
+                q: "11. ข้อใดเป็นแหล่งกำเนิดรังสีชนิด Ionizing radiation ทั้งหมด",
+                options: [
+                    "Cobalt-60, U-238, C-12",
+                    "X-ray machine, Microwave, N-14",
+                    "X-ray machine, Cobalt-60, U-238",
+                    "Radio, Cell phone, X-ray machine",
+                    "X-ray machine, Cobalt-60, Infrared"
+                ],
+                ans: 2,
+                exp: "X-ray machine (สร้าง X-ray), Cobalt-60 (ปล่อย Gamma ray) และ U-238 (กัมมันตรังสี) ล้วนเป็นรังสีชนิดแตกตัวเป็นไอออน (Ionizing radiation)"
+            },
+            {
+                q: "12. โฟตอนของแสงสีม่วงมีความยาวคลื่น 400 นาโนเมตร โฟตอนของแสงสีแดงมีความยาวคลื่น 700 นาโนเมตร โฟตอนทั้งสองมีพลังงานต่างกันกี่เท่า",
+                options: [
+                    "1.75 เท่า",
+                    "2.12 เท่า",
+                    "2.83 เท่า",
+                    "4.95 เท่า",
+                    "14.00 เท่า"
+                ],
+                ans: 0,
+                exp: "จากสูตร E = hc / λ ดังนั้น อัตราส่วนพลังงาน E(ม่วง)/E(แดง) = λ(แดง)/λ(ม่วง) = 700 nm / 400 nm = 1.75 เท่า"
+            },
+            {
+                q: "13. การสลายสารกัมมันตรังสีของธาตุกัมมันตรังสีใดให้อนุภาค/รังสีแกมมา (Gamma ray) ที่นิยมใช้ในการแพทย์/อุตสาหกรรม",
+                options: [
+                    "บิสมัธ",
+                    "เรดอน",
+                    "ซีเซียม",
+                    "โคบอลต์",
+                    "ยูเรเนียม"
+                ],
+                ans: 3,
+                exp: "Cobalt-60 (โคบอลต์-60) มีการสลายตัวโดยปล่อยรังสีแกมมา (Gamma rays) พลังงานสูง นิยมใช้มากในเครื่องรังสีรักษาทางรังสีวิทยา"
+            },
+            {
+                q: "14. ข้อใดเป็น Light charged particle",
+                options: [
+                    "Beta",
+                    "Alpha",
+                    "Proton",
+                    "Neutron",
+                    "Neutrino"
+                ],
+                ans: 0,
+                exp: "Beta particle (หรืออิเล็กตรอน/โพซิตรอน) จัดเป็น Light charged particle ในขณะที่ Alpha และ Proton เป็น Heavy charged particles"
+            },
+            {
+                q: "15. ข้อใดนิยมใช้เป็นฉากกำบังอนุภาคที่เกิดจากปฏิกิริยา Nuclear fission (อนุภาคนิวตรอน)",
+                options: [
+                    "Lead",
+                    "Paper",
+                    "Water",
+                    "Concrete",
+                    "Aluminium"
+                ],
+                ans: 3,
+                exp: "นิวตรอนที่เกิดจาก Fission นิยมกำบังด้วยวัสดุที่มีไฮโดรเจนสูงและหนาแน่น เช่น คอนกรีตหนา (Concrete) หรือพาราฟิน/น้ำ ร่วมกับเกราะหนา"
+            },
+            {
+                q: "16. ข้อใดไม่ใช่ Secondary radiation",
+                options: [
+                    "Backscatter",
+                    "Side scatter",
+                    "Useful beam",
+                    "Leakage radiation",
+                    "Small-angle scatter"
+                ],
+                ans: 2,
+                exp: "Useful beam (ลำรังสีปฐมภูมิที่มีประโยชน์) คือ Primary radiation ไม่ใช่ Secondary radiation"
+            },
+            {
+                q: "17. ผู้ปฏิบัติงานทางรังสีได้รับปริมาณรังสีดูดกลืนที่ผิวหนังจากโปรตอน 50 mGy ปริมาณรังสีสมมูล (Equivalent dose: H) มีค่าเท่ากับเท่าไร (WR ของ Proton = 2)",
+                options: [
+                    "0.5 mSv",
+                    "1 mSv",
+                    "50 mSv",
+                    "100 mSv",
+                    "500 mSv"
+                ],
+                ans: 3,
+                exp: "Equivalent dose H = D × WR = 50 mGy × 2 = 100 mSv (อิงตามตาราง ICRP WR ของ Proton = 2)"
+            },
+            {
+                q: "18. ผู้ปฏิบัติงานด้านเวชศาสตร์นิวเคลียร์ได้รับปริมาณรังสีดูดกลืนจากรังสีแกมมาที่บริเวณอวัยวะสืบพันธุ์ 15 mGy ปริมาณรังสียังผล (Effective dose: E) มีค่าเท่ากับเท่าไร (WR แกมมา=1, WT อวัยวะสืบพันธุ์=0.08)",
+                options: [
+                    "0.15 mSv",
+                    "1.2 mSv",
+                    "2.4 mSv",
+                    "12 mSv",
+                    "24 mSv"
+                ],
+                ans: 1,
+                exp: "Effective dose E = D × WR × WT = 15 mGy × 1 × 0.08 = 1.2 mSv"
+            },
+            {
+                q: "19. Annihilation เกิดขึ้นหลังจากการเกิดอันตรกิริยาใด",
+                options: [
+                    "Pair production",
+                    "Photodisintegration",
+                    "Coherent scattering",
+                    "Compton scattering",
+                    "Photoelectric effect"
+                ],
+                ans: 0,
+                exp: "Pair production ก่อให้เกิด Positron (e+) ซึ่งเมื่อสูญเสียพลังงานจลน์จะไปรวมตัวกับ Electron (e-) เกิด Annihilation ให้ 511 keV โฟตอน 2 อนุภาคในทิศตรงข้าม"
+            },
+            {
+                q: "20. ข้อใดเป็นผลของรังสีที่เกิดขึ้นกับร่างกายแบบ Stochastic effect",
+                options: [
+                    "Vomit",
+                    "Peptic ulcer",
+                    "Leukemia",
+                    "Hair loss",
+                    "Skin erythema"
+                ],
+                ans: 2,
+                exp: "Leukemia และ มะเร็ง จัดเป็น Stochastic effects (ไม่มี Threshold dose, โอกาสเกิดแปรผันตามขนาดรังสี) ส่วนอาการอาเจียน ผมร่วง ผิวแดง เป็น Deterministic effect"
+            },
+            {
+                q: "21. รังสีชนิดใดไม่ก่อให้เกิดอันตรายต่อร่างกายเมื่อแหล่งกำเนิดรังสีอยู่ภายนอกร่างกาย (External source)",
+                options: [
+                    "รังสีบีต้า",
+                    "รังสีเอ็กซ์",
+                    "รังสีแกมม่า",
+                    "รังสีแอลฟา",
+                    "รังสีนิวตรอน"
+                ],
+                ans: 3,
+                exp: "รังสีแอลฟา (Alpha) มีอำนาจทะลุทะลวงต่ำมาก ถูกกั้นได้ด้วยชั้นหนังกำพร้าด้านนอก (Dead skin layer) จึงไม่ทำอันตรายต่อเซลล์ที่มีชีวิตเมื่ออยู่ภายนอกร่างกาย"
+            },
+            {
+                q: "22. ข้อใดกล่าวถูกต้องที่สุด เกี่ยวกับ Stochastic Effects",
+                options: [
+                    "การเกิด Hair loss, Cataract",
+                    "ผลที่เกิดขึ้นต้องมี Threshold dose เสมอ",
+                    "มีอีกชื่อเรียกว่า Deterministic Effects",
+                    "การเกิด Leukemia, Malignant tumors",
+                    "ความรุนแรงของ Effects ขึ้นอยู่กับปริมาณรังสีที่ได้รับ"
+                ],
+                ans: 3,
+                exp: "Stochastic effect ตัวอย่างสำคัญคือการเกิดโรคมะเร็ง (Leukemia, Malignant solid tumors) โดยความน่าจะเป็นจะเพิ่มขึ้นตามโดส แต่ความรุนแรงไม่ขึ้นกับโดส"
+            },
+            {
+                q: "23. ข้อใดกล่าวได้ถูกต้องเกี่ยวกับ Effects ของ Ionizing radiation",
+                options: [
+                    "Nausea เกิดขึ้นใน Late effects",
+                    "Cancer เกิดขึ้นใน Early effects",
+                    "Cataract เกิดขึ้นใน Early effects",
+                    "Hair Loss เกิดขึ้นใน Late effects",
+                    "Leukemia เกิดขึ้นใน Late effects"
+                ],
+                ans: 4,
+                exp: "Leukemia (มะเร็งเม็ดเลือดขาว) จัดเป็นผลระยะยาว (Late stochastic effects) ของการได้รับรังสี"
+            },
+            {
+                q: "24. ข้อใดไม่ใช่ผลของ Deterministic Effects",
+                options: [
+                    "Cataract",
+                    "Bleeding",
+                    "Infertility",
+                    "Cytopenia",
+                    "Genetic mutation"
+                ],
+                ans: 4,
+                exp: "Genetic mutation (การกลายพันธุ์ทางพันธุกรรม) จัดเป็นผลแบบ Stochastic (Hereditary) effect ส่วนที่เหลือเป็น Deterministic effects ที่มี threshold dose"
+            },
+            {
+                q: "25. อวัยวะใดเมื่อได้รับปริมาณรังสีจำนวนน้อยก็สามารถเกิดผลของ Deterministic Radiation Effects ได้ (มีความไวสูง)",
+                options: [
+                    "Skin",
+                    "Ovary",
+                    "Testis",
+                    "Muscle",
+                    "Bone Marrow"
+                ],
+                ans: 4,
+                exp: "Bone marrow (ไขกระดูก) และ Gonad มีเซลล์ที่มีอัตราการแบ่งตัวสูงมาก จึงมีความไวต่อรังสีสูงมาก (High radiosensitivity ตามกฎของ Bergonie-Tribondeau)"
+            },
+            {
+                q: "26. ข้อมูลผลของ Ionizing radiation ที่ทำให้เกิด Carcinogenic Effects ในมนุษย์ได้มาอย่างไร",
+                options: [
+                    "Animal studies เท่านั้น",
+                    "Human experiment เท่านั้น",
+                    "Atomic bomb survivors เท่านั้น",
+                    "Animal studies และ Human experiment",
+                    "Animal studies และ Atomic bomb survivors"
+                ],
+                ans: 4,
+                exp: "ข้อมูลด้าน Carcinogenesis มาจากการทดลองในสัตว์ทดลอง (Animal studies) และการติดตามผลทางระบาดวิทยาในกลุ่มผู้รอดชีวิตจากระเบิดปรมาณู (Atomic bomb survivors)"
+            },
+            {
+                q: "27. บุคคลกลุ่มใดไม่ได้รับผลกระทบที่เกิดจากการได้รับรังสีโดยตรงแล้วทำให้เกิด Carcinogenic Effects (ตัวอย่างในประวัติศาสตร์)",
+                options: [
+                    "Radiologists ยุคแรก",
+                    "Uranium miners",
+                    "Marshall Islanders",
+                    "Radium dial painters",
+                    "Atomic bomb survivors"
+                ],
+                ans: 0,
+                exp: "ทุกกลุ่มในตัวเลือกเป็นกลุ่มคลาสสิกที่ได้รับรังสี แต่โจทย์มุ่งเน้นการตรวจสอบข้อมูลทางประวัติศาสตร์ ซึ่งนักรังสีรุ่นแรก (Early Radiologists) มีอุบัติการณ์เกิดมะเร็งผิวหนังและลูคีเมียเช่นกัน"
+            },
+            {
+                q: "28. ข้อใดเรียงลำดับขั้นตอนของขบวนการเกิดมะเร็ง (Carcinogenesis) ได้ถูกต้อง",
+                options: [
+                    "Initiation, Promotion, Progression, Transformation",
+                    "Initiation, Progression, Promotion, Transformation",
+                    "Initiation, Promotion, Transformation, Progression",
+                    "Initiation, Transformation, Promotion, Progression",
+                    "Initiation, Transformation, Progression, Promotion"
+                ],
+                ans: 2,
+                exp: "ขั้นตอนของการเกิดมะเร็งตามลำดับ: Initiation (การเริ่มต้นกลายพันธุ์) → Promotion (การกระตุ้นแบ่งตัว) → Transformation → Progression (การลุกลามและแพร่กระจาย)"
+            },
+            {
+                q: "29. ข้อใดกล่าวถึง Radiation induced Carcinogenesis ได้ถูกต้อง",
+                options: [
+                    "การใช้รังสีพวก Low LET ที่ Low dose rate จะเกิด Carcinogen effect สูงกว่า",
+                    "การใช้รังสีพวก High LET ที่ Low Dose Rate จะเกิด Carcinogen effect สูงกว่า",
+                    "การใช้รังสีพวก Low LET ที่ High Dose Rate จะเกิด Carcinogen effect ต่ำกว่า",
+                    "การใช้รังสีพวก High LET ที่ Low Dose Rate จะเกิด Carcinogen effect ต่ำกว่า",
+                    "การใช้รังสีพวก High LET ที่ High Dose Rate จะเกิด Carcinogen effect สูงกว่า"
+                ],
+                ans: 1,
+                exp: "สำหรับ High LET (เช่น นิวตรอน) มีปรากฏการณ์ Inverse dose-rate effect โดยที่ Low dose rate อาจทำให้เกิด G2 block และการสะสมเซลล์ในระยะที่ไวต่อการกลายพันธุ์ ทำให้ Carcinogenic risk สูงกว่า"
+            },
+            {
+                q: "30. ข้อใดกล่าวถึงการเกิดต้อกระจก (Cataract) ได้ถูกต้อง",
+                options: [
+                    "เกิดต้อกระจกจากรังสีเป็น Stochastic Effects",
+                    "ความรุนแรงของการเกิดต้อกระจกไม่ขึ้นกับชนิดและขนาดของรังสี",
+                    "การเกิดต้อกระจกจากรังสีเป็น Early Effects จาก Ionizing radiation",
+                    "รังสีพวก Low LET ทำให้เกิดต้อกระจกได้รุนแรงกว่าพวก High LET",
+                    "ภาวะที่เลนส์ของนัยน์ตาเกิดการขุ่น มีผลทำให้ต่อการมองเห็นไม่ชัดเจน"
+                ],
+                ans: 4,
+                exp: "ต้อกระจก (Radiation-induced Cataract) คือภาวะที่เลนส์ตาเกิดความขุ่นมัว บดบังการมองเห็น โดยจัดเป็น Deterministic late effect ที่มี threshold dose"
+            },
+            {
+                q: "31. ข้อใดไม่ถูกต้องเกี่ยวกับผลกระทบของรังสีต่อชีวโมเลกุล\n1. รังสีชนิด alpha ส่งผลกระทบต่อชีวโมเลกุลน้อยกว่ารังสีชนิด gamma\n2. รังสีชนิด high LET สามารถเกิดการทำลายที่รุนแรงกว่าแบบ low LET\n3. รังสีส่งผลกระทบต่อชีวโมเลกุลที่มี Covalent bond แบบพันธะเดี่ยวมากกว่าแบบพันธะคู่\n4. รังสีชนิด low LET มักก่อให้เกิดความเสียหายของชีวโมเลกุลโดยกระบวนการ indirect action\n5. รังสีชนิด high LET มักทำให้เกิด single-strand break มากกว่า ส่วนรังสีชนิด low LET มักทำให้เกิด double-strand break มากกว่า",
+                options: [
+                    "1, 2 และ 3",
+                    "1, 3 และ 4",
+                    "1, 2 และ 4",
+                    "1, 2 และ 5",
+                    "1, 3 และ 5"
+                ],
+                ans: 4,
+                exp: "ข้อที่ไม่ถูกต้องคือ 1 (แอลฟาทำลายรุนแรงกว่าแกมมา), 3 (พันธะคู่ไวต่อการแตกหักมากกว่าพันธะเดี่ยว) และ 5 (High LET ก่อให้เกิด Double-strand breaks มากกว่า Single-strand breaks)"
+            },
+            {
+                q: "32. ข้อใดคือความเสียหายของ DNA ที่มีโอกาสทำให้เซลล์ตาย (Cell death) มากที่สุด",
+                options: [
+                    "Base damage",
+                    "Single-strand break",
+                    "Double-strand break",
+                    "Intra-strand crosslink",
+                    "Inter-strand crosslink"
+                ],
+                ans: 2,
+                exp: "Double-strand breaks (DSBs) จัดเป็นความเสียหายที่ซ่อมแซมได้ยากที่สุด และเป็นสาเหตุหลักที่นำไปสู่ Chromosome aberration และ Cell death"
+            },
+            {
+                q: "33. จากรูป จงจับคู่ความเสียหายของ DNA ให้ถูกต้อง (A: เบสเปลี่ยน, B: เบสหาย, C: สายคู่ขาด, D: สายเดี่ยวขาด)",
+                options: [
+                    "A- Base substitution / B- Base deletion / C- Double-strand break / D- Single-strand break",
+                    "A- Base substitution / B- Single-strand break / C- Double-strand break / D- Base deletion",
+                    "A- Base deletion / B- Base substitution / C- Double-strand break / D- Single-strand break",
+                    "A- Base deletion / B- Base substitution / C- Single-strand break / D- Double-strand break",
+                    "A- Single-strand break / B- Base substitution / C- Double-strand break / D- Single-strand break"
+                ],
+                ans: 2,
+                exp: "แผนภาพ A คือ Base deletion, B คือ Base substitution, C คือ Double-strand break (เกิดจาก High LET), D คือ Single-strand break (เกิดจาก Low LET)"
+            },
+            {
+                q: "34. กระบวนการซ่อมแซมใดใช้สำหรับ double-strand breaks (DSBs)\n1. Mismatch repair\n2. Base excision repair\n3. Nucleotide excision repair\n4. Homologous recombination (HR)\n5. Nonhomologous end joining (NHEJ)",
+                options: [
+                    "1 และ 2",
+                    "2 และ 3",
+                    "3 และ 4",
+                    "3 และ 5",
+                    "4 และ 5"
+                ],
+                ans: 4,
+                exp: "Homologous recombination (HR) และ Nonhomologous end joining (NHEJ) เป็นสองกลไกหลักของเซลล์ในการซ่อมแซม Double-strand breaks"
+            },
+            {
+                q: "35. ข้อใดไม่ใช่ผลกระทบของรังสีต่อโปรตีนโดยตรง\n1. Lipid peroxidation\n2. Polypeptide translocation\n3. Polypeptide chain scission\n4. Polymerization (cross-linking)\n5. Chemical change in amino acid",
+                options: [
+                    "1 และ 2",
+                    "2 และ 3",
+                    "2 และ 4",
+                    "3 และ 5",
+                    "4 และ 5"
+                ],
+                ans: 0,
+                exp: "ข้อ 1 เป็นผลต่อ Lipid (ไขมัน) และข้อ 2 Translocation เกิดกับโครโมโซม ไม่ใช่ผลต่อโปรตีน"
+            },
+            {
+                q: "36. ข้อใดไม่ถูกต้องเกี่ยวกับผลกระทบของรังสีต่อ Lipid",
+                options: [
+                    "Lipid peroxidation คือผลกระทบที่สำคัญเมื่อ Lipid membrane ได้รับรังสี",
+                    "Saturated lipid มีโอกาสได้รับความเสียหายจากรังสีมากกว่า Unsaturated lipid",
+                    "ความเสียหายของ Lipid membrane จากผลของรังสีสามารถนำไปสู่การตายของเซลล์",
+                    "Free radicals เกิดการดึง electron จาก cell membrane ทำให้ membrane เสียหายได้",
+                    "รังสีส่งผลให้ Lipid membrane สูญเสียความสามารถในการควบคุมการผ่านเข้าออกของสารต่างๆ"
+                ],
+                ans: 1,
+                exp: "ข้อ ข. ไม่ถูกต้อง เพราะ Unsaturated lipid (ไขมันไม่อิ่มตัวที่มีพันธะคู่) ไวต่อการถูกทำลายจาก Free radicals ผ่าน Lipid peroxidation มากกว่า Saturated lipid"
+            },
+            {
+                q: "37. ข้อใดไม่ถูกต้องเกี่ยวกับอนุมูลอิสระ (Free radicals)",
+                options: [
+                    "สามารถทำปฏิกิริยากับสารอื่นได้ง่าย",
+                    "เป็นโมเลกุลที่ไม่เสถียร มี Half-Life สั้น",
+                    "เป็นโมเลกุลที่ไม่มีประจุเท่านั้น เช่น H2O2",
+                    "คืออะตอมหรือโมเลกุลที่มีอิเล็กตรอนที่ไม่มีคู่ (Unpaired electron)",
+                    "เป็นโมเลกุลสำคัญที่เกิดจากผลกระทบของรังสีและก่อให้เกิดความเสียหายต่อสารชีวโมเลกุล"
+                ],
+                ans: 2,
+                exp: "Free radicals สามารถมีประจุบวก ประจุลบ หรือเป็นกลางก็ได้ (เช่น OH•, O2•-) และ H2O2 ไม่จัดเป็น free radical แต่เป็น Reactive Oxygen Species (ROS)"
+            },
+            {
+                q: "38. โมเลกุลหรือเอนไซม์ตัวไหน ทำหน้าที่เชื่อมสาย DNA ในขั้นตอนสุดท้ายของการซ่อมแซม",
+                options: [
+                    "DNA ligase",
+                    "DNA helicase",
+                    "DNA polymerase",
+                    "DNA exonuclease",
+                    "DNA endonuclease"
+                ],
+                ans: 0,
+                exp: "DNA ligase ทำหน้าที่เชื่อมพันธะ phosphodiester bond ระหว่างสายนิวคลีโอไทด์ในขั้นตอนสุดท้ายของการซ่อมแซม DNA"
+            },
+            {
+                q: "39. ข้อใดไม่ถูกต้องเกี่ยวกับการตายของเซลล์\n1. การตายของเซลล์แบบ Necrosis เซลล์จะบวมและแตกออก\n2. เซลล์ที่ตายแบบ Apoptosis จะหดตัวและถูกจับกินโดยเซลล์ข้างเคียง\n3. ความเสียหายของ DNA ที่ไม่อาจซ่อมแซมได้มักนำไปสู่การตายของเซลล์\n4. การตายของเซลล์แบบ Apoptosis มักนำไปสู่การอักเสบของเนื้อเยื่อ (Inflammation)\n5. ปริมาณรังสีที่มากและรุนแรง (ex. 50 Gy) มักก่อให้เกิดการตายของเซลล์แบบ Apoptosis",
+                options: [
+                    "1 และ 2",
+                    "1 และ 3",
+                    "3 และ 4",
+                    "3 และ 5",
+                    "4 และ 5"
+                ],
+                ans: 4,
+                exp: "ข้อ 4 ผิดเพราะ Apoptosis ไม่ทำให้เกิดการอักเสบ (Necrosis ทำให้เกิดการอักเสบ) และข้อ 5 ผิดเพราะรังสีขนาดสูงมากมักทำให้เกิด Necrosis หรือ Interphase death"
+            },
+            {
+                q: "40. ชีวโมเลกุลชนิดใดเป็น Target สำคัญ (Critical target) ที่ได้รับผลกระทบจากรังสีและนำไปสู่การตายของเซลล์มากที่สุด",
+                options: [
+                    "DNA",
+                    "Lipid",
+                    "Protein",
+                    "Enzyme",
+                    "Carbohydrate"
+                ],
+                ans: 0,
+                exp: "DNA ในนิวเคลียส คือ Critical Target สำคัญที่สุดในการอธิบายผลทางชีววิทยาและการตายของเซลล์จากรังสี"
+            },
+            {
+                q: "41. ข้อใดไม่ถูกต้องเกี่ยวกับการศึกษาการรอดชีวิตของเซลล์ด้วยเทคนิค colony formation assay\n1. 1 colony เกิดมาจาก 1 single cell\n2. Survival fraction ที่ 0 Gy มีค่าเท่ากับ 1\n3. ค่า SF ที่ต่ำกว่า หมายถึงมีความไวต่อรังสีมากกว่า ค่า SF ที่สูงกว่า\n4. ในการทดลองไม่จำเป็นต้องทำการทดลองที่ 0 Gy เพื่อเทียบผลทุกครั้ง\n5. เป็นการศึกษาความสามารถของเซลล์ที่จะเจริญเติบโต (reproductive integrity)",
+                options: [
+                    "1 และ 2",
+                    "2 และ 3",
+                    "1 และ 4",
+                    "3 และ 5",
+                    "ข้อ 4 ข้อเดียว (หรือ 1 และ 4)"
+                ],
+                ans: 2,
+                exp: "ข้อ 4 ไม่ถูกต้อง เพราะจำเป็นต้องมีกลุ่มควบคุมที่ 0 Gy ทุกครั้งเพื่อหาค่า Plating Efficiency (PE) มาใช้คำนวณ SF"
+            },
+            {
+                q: "42. ข้อใดไม่ถูกต้องเกี่ยวกับ cell survival curve\n1. แกน y จะใช้เป็น linear scale ส่วนแกน x จะใช้เป็น logarithmic scale\n2. เมื่อเปรียบเทียบ survival curve ของเซลล์มะเร็ง 2 ชนิด เซลล์ที่มี curve สูงกว่า แสดงถึงความไวต่อรังสีที่มากกว่า\n3. เป็นกราฟที่ดูความสัมพันธ์ระหว่าง radiation dose กับ สัดส่วนของเซลล์ที่ยังสามารถดำรง reproductive integrity\n4. Survival curve ของ densely ionizing radiation (neutrons or α-rays) มีความชันกว่า survival curve ของ sparsely ionizing radiation (x-rays or γ-rays)\n5. ปัจจุบันได้ใช้ linear-quadratic model เพื่อมาอธิบาย ซึ่งมีสองส่วน ส่วน linear ที่ proportional to dose กับส่วน quadratic ที่ proportional to square of dose",
+                options: [
+                    "1 และ 2",
+                    "1 และ 4",
+                    "1 และ 5",
+                    "2 และ 3",
+                    "4 และ 5"
+                ],
+                ans: 0,
+                exp: "ข้อ 1 ผิดเพราะแกน y เป็น Log scale และแกน x เป็น Linear scale ส่วนข้อ 2 ผิดเพราะ curve ที่อยู่สูงกว่าแปลว่าทนรังสีมากกว่า (Less sensitive/Radio-resistant)"
+            },
+            {
+                q: "43. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับความสัมพันธ์ของ chromosome aberration และ cell survival ใน Linear-Quadratic model",
+                options: [
+                    "จำนวน chromosome break ที่มากกว่า ส่งผลต่อโอกาสการรอดชีวิตที่น้อย",
+                    "ที่ dose ต่ำโอกาสที่ chromosome break สองตำแหน่งจะมา interact กัน แปลผันตรงกับ dose",
+                    "ที่ dose ต่ำใน linear-quadratic plot chromosome break สองตำแหน่งเกิดจาก single electron track",
+                    "ที่ dose สูงใน linear-quadratic plot chromosome break สองตำแหน่งเกิดจาก two separate electron tracks",
+                    "ที่ dose สูงโอกาสที่ chromosome break สองตำแหน่งจะมา interact กัน แปลผันตรงกับ square root of the dose"
+                ],
+                ans: 4,
+                exp: "ที่ Dose สูง โอกาสเกิด break สองตำแหน่งจะแปรผันตรงกับกำลังสองของโดส (Dose squared: D^2) ไม่ใช่ Square root"
+            },
+            {
+                q: "44. การศึกษาผลกระทบของรังสีในระดับโครโมโซม เพื่อใช้ประเมินปริมาณรังสีที่บุคคลได้รับทาง biodosimetry เทคนิคใดถูกใช้เป็น Gold standard",
+                options: [
+                    "FISH",
+                    "Translocation",
+                    "Dicentric assay",
+                    "Gamma H2AX assay",
+                    "Chromosome aberration"
+                ],
+                ans: 2,
+                exp: "Dicentric chromosome assay (DCA) ได้รับการยอมรับในระดับสากลว่าเป็น Gold standard ในการตรวจวัดปริมาณรังสีทางชีวภาพ (Biodosimetry)"
+            },
+            {
+                q: "45. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ oxygen effect\n1. ค่า OER ของ x-ray จะอยู่ระหว่าง 2.5 ถึง 3.5\n2. Oxygen effect จะเกิดขึ้นต่อเมื่ออยู่ภายใต้สภาวะ oxygen 100% เท่านั้น\n3. ค่า OER ของ alpha particle จะมีค่าน้อยกว่า OER ของ x-ray แล้วเข้าใกล้ 1\n4. ค่า OER ของ neutrons จะมีค่ามากกว่า OER ของ x-ray เพราะมีการทำลายสูง\n5. ค่า oxygen enhancement ratio คือ ratio ของ dose ที่ใช้ทำลายเซลล์ภายใต้ hypoxic condition ต่อ aerated condition",
+                options: [
+                    "1 และ 2",
+                    "2 และ 3",
+                    "2 และ 4",
+                    "3 และ 5",
+                    "4 และ 5"
+                ],
+                ans: 2,
+                exp: "ข้อ 2 ผิดเพราะเพียงปริมาณ O2 เล็กน้อย (pO2 > 3 mmHg) ก็ส่งผลอย่างชัดเจน และข้อ 4 ผิดเพราะรังสี High LET อย่าง Neutron มีค่า OER ต่ำกว่า X-rays (OER neutron ~1.6)"
+            },
+            {
+                q: "46. ข้อใดกล่าวถูกต้องเกี่ยวกับ dose-rate effect\n1. เมื่อ dose rate เพิ่มขึ้น และ exposure time นานขึ้น จะมีเซลล์รอดชีวิตมากขึ้น\n2. เมื่อเพิ่ม dose rate ระยะเวลาในการฉายเพื่อให้ได้ปริมาณรังสีเท่าเดิม จะใช้เวลาสั้นลง\n3. Dose-rate effect ที่สำคัญกับ radiotherapy เกิดจากการซ่อมแซมของ lethal damage ที่เกิดขึ้น\n4. Dose-rate effect ที่สำคัญกับ radiotherapy เกิดจากการซ่อมแซมของ sublethal damage ที่เกิดขึ้นระหว่าง long radiation exposure\n5. Dose-rate effect ที่สำคัญกับ radiotherapy เกิดจากการซ่อมแซมของ potential lethal damage ที่เกิดขึ้นระหว่าง long radiation exposure",
+                options: [
+                    "1 และ 2",
+                    "1 และ 4",
+                    "1 และ 5",
+                    "2 และ 4",
+                    "4 และ 5"
+                ],
+                ans: 3,
+                exp: "ข้อที่ถูกต้องคือ ข้อ 2 (Dose rate สูงใช้เวลาสั้นลง) และ ข้อ 4 (ผลของ Dose rate เกิดจากการเปิดโอกาสให้เซลล์ซ่อมแซม Sublethal damage ได้ระหว่างที่ฉายรังสีอัตราต่ำ)"
+            },
+            {
+                q: "47. ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ Inverse dose-rate effect",
+                options: [
+                    "เมื่อ dose rate ลดลง จะมีเซลล์ที่รอดชีวิตน้อยลง",
+                    "เมื่อ dose rate ลดลง ประสิทธิภาพในการทำลายเซลล์จะมากขึ้น",
+                    "เมื่อ dose rate ลดลงและ exposure time นานขึ้น จะมีเซลล์ที่รอดชีวิตมากขึ้น",
+                    "ที่ high dose-rate irradiation เซลล์ถูก frozen หรือหยุดใน phase ที่โดนฉายรังสี",
+                    "ที่ low dose-rate irradiation เซลล์สามารถเคลื่อนที่ไปใน cell cycle ได้และถูกหยุดใน radiosensitive phase (G2/M)"
+                ],
+                ans: 2,
+                exp: "ข้อ ค. ไม่ถูกต้อง เพราะ Inverse dose-rate effect คือสภาวะที่การลด dose rate ลงกลับทำให้เซลล์รอดชีวิต 'น้อยลง' (ตายมากขึ้น) เนื่องจากการสะสมของเซลล์ในระยะ G2/M ที่ไวต่อรังสี"
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${index}`;
+
+                let optionsHtml = '';
+                item.options.forEach((opt, optIdx) => {
+                    optionsHtml += `
+                        <label class="option-item" id="opt-${index}-${optIdx}">
+                            <input type="radio" name="q${index}" value="${optIdx}" onchange="selectOption(${index}, ${optIdx})">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-number">ข้อที่ ${index + 1}</span>
+                        <div class="q-title">${item.q.replace(/^\d+\.\s*/, '')}</div>
+                    </div>
+                    <div class="options-list">
+                        ${optionsHtml}
+                    </div>
+                    <div class="explanation" id="exp-${index}">
+                        <strong>คำอธิบาย:</strong> ${item.exp}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(qIdx, optIdx) {
+            userAnswers[qIdx] = optIdx;
+            
+            // Highlight selected
+            for (let i = 0; i < quizData[qIdx].options.length; i++) {
+                const optEl = document.getElementById(`opt-${qIdx}-${i}`);
+                if (optEl) {
+                    optEl.classList.remove('selected');
+                }
+            }
+            document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answered-count').innerText = answered;
+            const percentage = (answered / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            quizData.forEach((item, index) => {
+                const userChoice = userAnswers[index];
+                const expEl = document.getElementById(`exp-${index}`);
+                expEl.style.display = 'block';
+
+                for (let i = 0; i < item.options.length; i++) {
+                    const optEl = document.getElementById(`opt-${index}-${i}`);
+                    optEl.classList.remove('correct', 'wrong');
+                    
+                    if (i === item.ans) {
+                        optEl.classList.add('correct');
+                    } else if (userChoice === i) {
+                        optEl.classList.add('wrong');
+                    }
+                }
+
+                if (userChoice === item.ans) {
+                    score++;
+                }
+            });
+
+            document.getElementById('live-score').innerText = `คะแนนที่ได้: ${score}/${quizData.length}`;
+            
+            // Show modal
+            document.getElementById('modalScore').innerText = `${score} / ${quizData.length}`;
+            let feedback = "สู้ๆ นะเพื่อน ทบทวนอีกนิดเกรด A แน่นอน!";
+            if (score >= 40) feedback = "ยอดเยี่ยมมากเพื่อน! แม่นยำทุกหัวข้อระดับท็อป!";
+            else if (score >= 30) feedback = "เก่งมาก! ผ่านเกณฑ์ระดับดี ทวนจุดที่พลาดอีกหน่อยพร้อมสอบเลย";
+            document.getElementById('modalFeedback').innerText = feedback;
+            document.getElementById('scoreModal').style.display = 'flex';
+        }
+
+        function showAllAnswers() {
+            quizData.forEach((item, index) => {
+                const expEl = document.getElementById(`exp-${index}`);
+                expEl.style.display = 'block';
+
+                for (let i = 0; i < item.options.length; i++) {
+                    const optEl = document.getElementById(`opt-${index}-${i}`);
+                    optEl.classList.remove('wrong');
+                    if (i === item.ans) {
+                        optEl.classList.add('correct');
+                    }
+                }
+            });
+            document.getElementById('live-score').innerText = `แสดงเฉลยครบทุกข้อแล้ว`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            renderQuiz();
+            updateProgress();
+            document.getElementById('live-score').innerText = '';
+            scrollToTop();
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('scoreModal').style.display = 'none';
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
